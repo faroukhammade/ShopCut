@@ -1,0 +1,836 @@
+{
+  "duration": 44.65,
+  "task": "transcribe",
+  "text": "Drei CTAs. Also falls ihr das schon immer aus also falls ihr das schon immer ausprobieren wolltet, das Ganze ist unten links für euch markiert, checkt das ganz gerne ab, Freunde und schreibt mal in die Kommentare, wie teuer es bei euch war. CTA 2. Wie gesagt aktuell wie gesagt aktuell gibt es 22%, deshalb checkt das ganz gerne hier irgendwo ab im TikTok Shop, gönnt euch die Freunde und schreibt ganz gerne mal in die Kommentare, wie teuer es bei euch war. Also falls ihr das schon immer ausprobieren wolltet, macht das ganz gerne heute, Freunde, weil wir haben fetten fetten Rabatt für euch da. Hier unten links ist es für euch markiert, checkt das ganz gerne ab und schreibt mal in die Kommentare, wie teuer es bei euch war.",
+  "text_with_speakers": "<spk:0> Drei CTAs. Also falls ihr das schon immer aus also falls ihr das schon immer ausprobieren wolltet, das Ganze ist unten links für euch markiert, checkt das ganz gerne ab, Freunde und schreibt mal in die Kommentare, wie teuer es bei euch war. CTA 2. Wie gesagt aktuell wie gesagt aktuell gibt es 22%, deshalb checkt das ganz gerne hier irgendwo ab im TikTok Shop, gönnt euch die Freunde und schreibt ganz gerne mal in die Kommentare, wie teuer es bei euch war. Also falls ihr das schon immer ausprobieren wolltet, macht das ganz gerne heute, Freunde, weil wir haben fetten fetten Rabatt für euch da. Hier unten links ist es für euch markiert, checkt das ganz gerne ab und schreibt mal in die Kommentare, wie teuer es bei euch war.",
+  "words": [
+    {
+      "word": "Drei",
+      "start": 1.76,
+      "end": 1.79,
+      "speaker": "0"
+    },
+    {
+      "word": "CTAs.",
+      "start": 1.79,
+      "end": 2.75,
+      "speaker": "0"
+    },
+    {
+      "word": "Also",
+      "start": 5.681,
+      "end": 5.69,
+      "speaker": "0"
+    },
+    {
+      "word": "falls",
+      "start": 5.69,
+      "end": 6.161,
+      "speaker": "0"
+    },
+    {
+      "word": "ihr",
+      "start": 6.161,
+      "end": 6.241,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 6.241,
+      "end": 6.321,
+      "speaker": "0"
+    },
+    {
+      "word": "schon",
+      "start": 6.321,
+      "end": 6.401,
+      "speaker": "0"
+    },
+    {
+      "word": "immer",
+      "start": 6.401,
+      "end": 6.641,
+      "speaker": "0"
+    },
+    {
+      "word": "aus",
+      "start": 6.641,
+      "end": 7.041,
+      "speaker": "0"
+    },
+    {
+      "word": "also",
+      "start": 7.041,
+      "end": 7.282,
+      "speaker": "0"
+    },
+    {
+      "word": "falls",
+      "start": 7.282,
+      "end": 7.442,
+      "speaker": "0"
+    },
+    {
+      "word": "ihr",
+      "start": 7.442,
+      "end": 7.522,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 7.522,
+      "end": 7.602,
+      "speaker": "0"
+    },
+    {
+      "word": "schon",
+      "start": 7.602,
+      "end": 7.762,
+      "speaker": "0"
+    },
+    {
+      "word": "immer",
+      "start": 7.762,
+      "end": 7.922,
+      "speaker": "0"
+    },
+    {
+      "word": "ausprobieren",
+      "start": 7.922,
+      "end": 8.242,
+      "speaker": "0"
+    },
+    {
+      "word": "wolltet,",
+      "start": 8.242,
+      "end": 8.482,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 8.482,
+      "end": 8.642,
+      "speaker": "0"
+    },
+    {
+      "word": "Ganze",
+      "start": 8.642,
+      "end": 8.802,
+      "speaker": "0"
+    },
+    {
+      "word": "ist",
+      "start": 8.802,
+      "end": 8.962,
+      "speaker": "0"
+    },
+    {
+      "word": "unten",
+      "start": 8.962,
+      "end": 9.122,
+      "speaker": "0"
+    },
+    {
+      "word": "links",
+      "start": 9.122,
+      "end": 9.282,
+      "speaker": "0"
+    },
+    {
+      "word": "für",
+      "start": 9.282,
+      "end": 9.362,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 9.362,
+      "end": 9.522,
+      "speaker": "0"
+    },
+    {
+      "word": "markiert,",
+      "start": 9.522,
+      "end": 9.922,
+      "speaker": "0"
+    },
+    {
+      "word": "checkt",
+      "start": 9.922,
+      "end": 10.082,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 10.082,
+      "end": 10.242,
+      "speaker": "0"
+    },
+    {
+      "word": "ganz",
+      "start": 10.242,
+      "end": 10.482,
+      "speaker": "0"
+    },
+    {
+      "word": "gerne",
+      "start": 10.482,
+      "end": 10.562,
+      "speaker": "0"
+    },
+    {
+      "word": "ab,",
+      "start": 10.562,
+      "end": 10.722,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde",
+      "start": 10.722,
+      "end": 10.922,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 10.922,
+      "end": 11.042,
+      "speaker": "0"
+    },
+    {
+      "word": "schreibt",
+      "start": 11.042,
+      "end": 11.202,
+      "speaker": "0"
+    },
+    {
+      "word": "mal",
+      "start": 11.202,
+      "end": 11.282,
+      "speaker": "0"
+    },
+    {
+      "word": "in",
+      "start": 11.282,
+      "end": 11.322,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 11.322,
+      "end": 11.362,
+      "speaker": "0"
+    },
+    {
+      "word": "Kommentare,",
+      "start": 11.362,
+      "end": 11.842,
+      "speaker": "0"
+    },
+    {
+      "word": "wie",
+      "start": 11.842,
+      "end": 11.922,
+      "speaker": "0"
+    },
+    {
+      "word": "teuer",
+      "start": 11.922,
+      "end": 12.083,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 12.083,
+      "end": 12.243,
+      "speaker": "0"
+    },
+    {
+      "word": "bei",
+      "start": 12.243,
+      "end": 12.323,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 12.323,
+      "end": 12.483,
+      "speaker": "0"
+    },
+    {
+      "word": "war.",
+      "start": 12.483,
+      "end": 12.68,
+      "speaker": "0"
+    },
+    {
+      "word": "CTA",
+      "start": 15.283,
+      "end": 15.3,
+      "speaker": "0"
+    },
+    {
+      "word": "2.",
+      "start": 15.3,
+      "end": 16.1,
+      "speaker": "0"
+    },
+    {
+      "word": "Wie",
+      "start": 19.73,
+      "end": 19.924,
+      "speaker": "0"
+    },
+    {
+      "word": "gesagt",
+      "start": 19.924,
+      "end": 20.164,
+      "speaker": "0"
+    },
+    {
+      "word": "aktuell",
+      "start": 20.164,
+      "end": 20.58,
+      "speaker": "0"
+    },
+    {
+      "word": "wie",
+      "start": 21.31,
+      "end": 21.524,
+      "speaker": "0"
+    },
+    {
+      "word": "gesagt",
+      "start": 21.524,
+      "end": 21.845,
+      "speaker": "0"
+    },
+    {
+      "word": "aktuell",
+      "start": 21.845,
+      "end": 22.165,
+      "speaker": "0"
+    },
+    {
+      "word": "gibt",
+      "start": 22.165,
+      "end": 22.325,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 22.325,
+      "end": 22.485,
+      "speaker": "0"
+    },
+    {
+      "word": "22%,",
+      "start": 22.485,
+      "end": 23.205,
+      "speaker": "0"
+    },
+    {
+      "word": "deshalb",
+      "start": 23.205,
+      "end": 23.525,
+      "speaker": "0"
+    },
+    {
+      "word": "checkt",
+      "start": 23.525,
+      "end": 23.685,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 23.685,
+      "end": 23.845,
+      "speaker": "0"
+    },
+    {
+      "word": "ganz",
+      "start": 23.845,
+      "end": 24.005,
+      "speaker": "0"
+    },
+    {
+      "word": "gerne",
+      "start": 24.005,
+      "end": 24.245,
+      "speaker": "0"
+    },
+    {
+      "word": "hier",
+      "start": 24.245,
+      "end": 24.405,
+      "speaker": "0"
+    },
+    {
+      "word": "irgendwo",
+      "start": 24.405,
+      "end": 24.645,
+      "speaker": "0"
+    },
+    {
+      "word": "ab",
+      "start": 24.645,
+      "end": 24.805,
+      "speaker": "0"
+    },
+    {
+      "word": "im",
+      "start": 24.805,
+      "end": 24.885,
+      "speaker": "0"
+    },
+    {
+      "word": "TikTok",
+      "start": 24.885,
+      "end": 25.205,
+      "speaker": "0"
+    },
+    {
+      "word": "Shop,",
+      "start": 25.205,
+      "end": 25.46,
+      "speaker": "0"
+    },
+    {
+      "word": "gönnt",
+      "start": 25.66,
+      "end": 25.925,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 25.925,
+      "end": 26.085,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 26.085,
+      "end": 26.245,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde",
+      "start": 26.245,
+      "end": 26.806,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 26.806,
+      "end": 26.966,
+      "speaker": "0"
+    },
+    {
+      "word": "schreibt",
+      "start": 26.966,
+      "end": 27.206,
+      "speaker": "0"
+    },
+    {
+      "word": "ganz",
+      "start": 27.206,
+      "end": 27.366,
+      "speaker": "0"
+    },
+    {
+      "word": "gerne",
+      "start": 27.366,
+      "end": 27.526,
+      "speaker": "0"
+    },
+    {
+      "word": "mal",
+      "start": 27.526,
+      "end": 27.606,
+      "speaker": "0"
+    },
+    {
+      "word": "in",
+      "start": 27.606,
+      "end": 27.646,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 27.646,
+      "end": 27.766,
+      "speaker": "0"
+    },
+    {
+      "word": "Kommentare,",
+      "start": 27.766,
+      "end": 28.326,
+      "speaker": "0"
+    },
+    {
+      "word": "wie",
+      "start": 28.326,
+      "end": 28.406,
+      "speaker": "0"
+    },
+    {
+      "word": "teuer",
+      "start": 28.406,
+      "end": 28.566,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 28.566,
+      "end": 28.646,
+      "speaker": "0"
+    },
+    {
+      "word": "bei",
+      "start": 28.646,
+      "end": 28.806,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 28.806,
+      "end": 28.966,
+      "speaker": "0"
+    },
+    {
+      "word": "war.",
+      "start": 28.966,
+      "end": 29.12,
+      "speaker": "0"
+    },
+    {
+      "word": "Also",
+      "start": 34.71,
+      "end": 34.967,
+      "speaker": "0"
+    },
+    {
+      "word": "falls",
+      "start": 34.967,
+      "end": 35.127,
+      "speaker": "0"
+    },
+    {
+      "word": "ihr",
+      "start": 35.127,
+      "end": 35.207,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 35.207,
+      "end": 35.287,
+      "speaker": "0"
+    },
+    {
+      "word": "schon",
+      "start": 35.287,
+      "end": 35.447,
+      "speaker": "0"
+    },
+    {
+      "word": "immer",
+      "start": 35.447,
+      "end": 35.687,
+      "speaker": "0"
+    },
+    {
+      "word": "ausprobieren",
+      "start": 35.687,
+      "end": 36.008,
+      "speaker": "0"
+    },
+    {
+      "word": "wolltet,",
+      "start": 36.008,
+      "end": 36.328,
+      "speaker": "0"
+    },
+    {
+      "word": "macht",
+      "start": 36.328,
+      "end": 36.488,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 36.488,
+      "end": 36.648,
+      "speaker": "0"
+    },
+    {
+      "word": "ganz",
+      "start": 36.648,
+      "end": 36.808,
+      "speaker": "0"
+    },
+    {
+      "word": "gerne",
+      "start": 36.808,
+      "end": 37.048,
+      "speaker": "0"
+    },
+    {
+      "word": "heute,",
+      "start": 37.048,
+      "end": 37.288,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde,",
+      "start": 37.288,
+      "end": 37.608,
+      "speaker": "0"
+    },
+    {
+      "word": "weil",
+      "start": 37.608,
+      "end": 37.688,
+      "speaker": "0"
+    },
+    {
+      "word": "wir",
+      "start": 37.688,
+      "end": 37.768,
+      "speaker": "0"
+    },
+    {
+      "word": "haben",
+      "start": 37.768,
+      "end": 38.008,
+      "speaker": "0"
+    },
+    {
+      "word": "fetten",
+      "start": 38.008,
+      "end": 38.328,
+      "speaker": "0"
+    },
+    {
+      "word": "fetten",
+      "start": 38.328,
+      "end": 38.648,
+      "speaker": "0"
+    },
+    {
+      "word": "Rabatt",
+      "start": 38.648,
+      "end": 38.888,
+      "speaker": "0"
+    },
+    {
+      "word": "für",
+      "start": 38.888,
+      "end": 38.968,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 38.968,
+      "end": 39.208,
+      "speaker": "0"
+    },
+    {
+      "word": "da.",
+      "start": 39.208,
+      "end": 39.44,
+      "speaker": "0"
+    },
+    {
+      "word": "Hier",
+      "start": 39.54,
+      "end": 39.768,
+      "speaker": "0"
+    },
+    {
+      "word": "unten",
+      "start": 39.768,
+      "end": 39.928,
+      "speaker": "0"
+    },
+    {
+      "word": "links",
+      "start": 39.928,
+      "end": 40.088,
+      "speaker": "0"
+    },
+    {
+      "word": "ist",
+      "start": 40.088,
+      "end": 40.168,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 40.168,
+      "end": 40.328,
+      "speaker": "0"
+    },
+    {
+      "word": "für",
+      "start": 40.328,
+      "end": 40.408,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 40.408,
+      "end": 40.568,
+      "speaker": "0"
+    },
+    {
+      "word": "markiert,",
+      "start": 40.568,
+      "end": 40.969,
+      "speaker": "0"
+    },
+    {
+      "word": "checkt",
+      "start": 40.969,
+      "end": 41.129,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 41.129,
+      "end": 41.289,
+      "speaker": "0"
+    },
+    {
+      "word": "ganz",
+      "start": 41.289,
+      "end": 41.449,
+      "speaker": "0"
+    },
+    {
+      "word": "gerne",
+      "start": 41.449,
+      "end": 41.689,
+      "speaker": "0"
+    },
+    {
+      "word": "ab",
+      "start": 41.689,
+      "end": 41.849,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 41.849,
+      "end": 42.009,
+      "speaker": "0"
+    },
+    {
+      "word": "schreibt",
+      "start": 42.009,
+      "end": 42.169,
+      "speaker": "0"
+    },
+    {
+      "word": "mal",
+      "start": 42.169,
+      "end": 42.209,
+      "speaker": "0"
+    },
+    {
+      "word": "in",
+      "start": 42.209,
+      "end": 42.289,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 42.289,
+      "end": 42.409,
+      "speaker": "0"
+    },
+    {
+      "word": "Kommentare,",
+      "start": 42.409,
+      "end": 42.889,
+      "speaker": "0"
+    },
+    {
+      "word": "wie",
+      "start": 42.889,
+      "end": 42.969,
+      "speaker": "0"
+    },
+    {
+      "word": "teuer",
+      "start": 42.969,
+      "end": 43.129,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 43.129,
+      "end": 43.209,
+      "speaker": "0"
+    },
+    {
+      "word": "bei",
+      "start": 43.209,
+      "end": 43.289,
+      "speaker": "0"
+    },
+    {
+      "word": "euch",
+      "start": 43.289,
+      "end": 43.449,
+      "speaker": "0"
+    },
+    {
+      "word": "war.",
+      "start": 43.449,
+      "end": 43.59,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 1.79,
+      "end": 2.85
+    },
+    {
+      "speaker": 0,
+      "start": 5.69,
+      "end": 12.68
+    },
+    {
+      "speaker": 0,
+      "start": 15.3,
+      "end": 16.1
+    },
+    {
+      "speaker": 0,
+      "start": 19.73,
+      "end": 20.58
+    },
+    {
+      "speaker": 0,
+      "start": 21.31,
+      "end": 25.46
+    },
+    {
+      "speaker": 0,
+      "start": 25.66,
+      "end": 29.12
+    },
+    {
+      "speaker": 0,
+      "start": 34.71,
+      "end": 39.44
+    },
+    {
+      "speaker": 0,
+      "start": 39.54,
+      "end": 43.59
+    }
+  ]
+}

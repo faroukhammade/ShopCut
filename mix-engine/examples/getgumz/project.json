@@ -1,0 +1,76 @@
+{
+  "name": "GetGumz",
+  "language": "de",
+  "inputs": {
+    "hooks": [
+      "/mnt/user-data/uploads/ShopCut/videos/IMG_0958.MOV"
+    ],
+    "mains": [
+      "/mnt/user-data/uploads/ShopCut/videos/IMG_0960.MOV",
+      "/mnt/user-data/uploads/ShopCut/videos/IMG_0961.MOV"
+    ],
+    "ctas": [
+      "/mnt/user-data/uploads/ShopCut/videos/IMG_0962.MOV"
+    ]
+  },
+  "transcripts": {
+    "/mnt/user-data/uploads/ShopCut/videos/IMG_0958.MOV": "transcript-168c0fe7.json",
+    "/mnt/user-data/uploads/ShopCut/videos/IMG_0960.MOV": "transcript-d1ad0fad.json",
+    "/mnt/user-data/uploads/ShopCut/videos/IMG_0961.MOV": "transcript-8c54f89f.json",
+    "/mnt/user-data/uploads/ShopCut/videos/IMG_0962.MOV": "transcript-ee2da1df.json"
+  },
+  "word_fixes": {
+    "Get Gams": "GetGumz",
+    "Gams": "GetGumz",
+    "Blackwick": "Black Week"
+  },
+  "product_image": "getgumz_pack.png",
+  "brand_color": "#DCE336",
+  "sticker": {
+    "top": "BLACK WEEK",
+    "big": "-22%"
+  },
+  "cta_label": "Unten links im Warenkorb",
+  "extra_cards": [
+    {
+      "path": "getgumz_ad.jpg",
+      "crop": [
+        0,
+        0,
+        750,
+        750
+      ]
+    },
+    {
+      "path": "getgumz_info.jpg",
+      "crop": [
+        0,
+        180,
+        750,
+        930
+      ]
+    }
+  ],
+  "headlines": {
+    "hooks": [
+      "BLACK WEEK: -22 % auf GetGumz",
+      "Gerade -22 % auf diese Gummibärchen",
+      "So günstig wie nie?",
+      "Jetzt zuschlagen: Black Week"
+    ],
+    "mains": [
+      "6 Fruchtgummis = 10 g Ballaststoffe",
+      "Schmeckt nach Apfel",
+      "3 morgens · 3 abends"
+    ],
+    "ctas": [
+      "Link unten links im Warenkorb",
+      "Jetzt im TikTok Shop",
+      "Unten links im Warenkorb"
+    ]
+  },
+  "music": null,
+  "max_videos": 36,
+  "grade": false,
+  "picture_check": true
+}

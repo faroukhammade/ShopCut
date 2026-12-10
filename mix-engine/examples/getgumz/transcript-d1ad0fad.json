@@ -1,0 +1,268 @@
+{
+  "duration": 25.26,
+  "task": "transcribe",
+  "text": "Drei Mainparts, Mainpart eins Nur sechs Fruchtgummis liefern dir zehn Gramm Ballast zehn Gramm Ballaststoffe, zwölf Vitamine und Mineralstoffe Nur sechs Fruchtgummis Nur sechs Fruchtgummis liefern dir zehn Gramm Ballaststoff, Freunde, zwölf Vitamine und viele, viele weitere Mineralstoffe",
+  "text_with_speakers": "<spk:0> Drei Mainparts, Mainpart eins Nur sechs Fruchtgummis liefern dir zehn Gramm Ballast zehn Gramm Ballaststoffe, zwölf Vitamine und Mineralstoffe Nur sechs Fruchtgummis Nur sechs Fruchtgummis liefern dir zehn Gramm Ballaststoff, Freunde, zwölf Vitamine und viele, viele weitere Mineralstoffe",
+  "words": [
+    {
+      "word": "Drei",
+      "start": 0.799,
+      "end": 0.83,
+      "speaker": "0"
+    },
+    {
+      "word": "Mainparts,",
+      "start": 0.83,
+      "end": 1.789,
+      "speaker": "0"
+    },
+    {
+      "word": "Mainpart",
+      "start": 1.998,
+      "end": 2.398,
+      "speaker": "0"
+    },
+    {
+      "word": "eins",
+      "start": 2.398,
+      "end": 2.78,
+      "speaker": "0"
+    },
+    {
+      "word": "Nur",
+      "start": 9.24,
+      "end": 9.511,
+      "speaker": "0"
+    },
+    {
+      "word": "sechs",
+      "start": 9.511,
+      "end": 9.831,
+      "speaker": "0"
+    },
+    {
+      "word": "Fruchtgummis",
+      "start": 9.831,
+      "end": 10.391,
+      "speaker": "0"
+    },
+    {
+      "word": "liefern",
+      "start": 10.391,
+      "end": 10.551,
+      "speaker": "0"
+    },
+    {
+      "word": "dir",
+      "start": 10.551,
+      "end": 10.79,
+      "speaker": "0"
+    },
+    {
+      "word": "zehn",
+      "start": 10.79,
+      "end": 11.03,
+      "speaker": "0"
+    },
+    {
+      "word": "Gramm",
+      "start": 11.03,
+      "end": 11.27,
+      "speaker": "0"
+    },
+    {
+      "word": "Ballast",
+      "start": 11.27,
+      "end": 11.43,
+      "speaker": "0"
+    },
+    {
+      "word": "zehn",
+      "start": 12.229,
+      "end": 12.26,
+      "speaker": "0"
+    },
+    {
+      "word": "Gramm",
+      "start": 12.26,
+      "end": 12.629,
+      "speaker": "0"
+    },
+    {
+      "word": "Ballaststoffe,",
+      "start": 12.629,
+      "end": 13.348,
+      "speaker": "0"
+    },
+    {
+      "word": "zwölf",
+      "start": 13.348,
+      "end": 13.588,
+      "speaker": "0"
+    },
+    {
+      "word": "Vitamine",
+      "start": 13.588,
+      "end": 14.107,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 14.107,
+      "end": 14.227,
+      "speaker": "0"
+    },
+    {
+      "word": "Mineralstoffe",
+      "start": 14.227,
+      "end": 15.01,
+      "speaker": "0"
+    },
+    {
+      "word": "Nur",
+      "start": 16.43,
+      "end": 16.705,
+      "speaker": "0"
+    },
+    {
+      "word": "sechs",
+      "start": 16.705,
+      "end": 17.025,
+      "speaker": "0"
+    },
+    {
+      "word": "Fruchtgummis",
+      "start": 17.025,
+      "end": 17.62,
+      "speaker": "0"
+    },
+    {
+      "word": "Nur",
+      "start": 18.75,
+      "end": 18.943,
+      "speaker": "0"
+    },
+    {
+      "word": "sechs",
+      "start": 18.943,
+      "end": 19.183,
+      "speaker": "0"
+    },
+    {
+      "word": "Fruchtgummis",
+      "start": 19.183,
+      "end": 19.742,
+      "speaker": "0"
+    },
+    {
+      "word": "liefern",
+      "start": 19.742,
+      "end": 19.982,
+      "speaker": "0"
+    },
+    {
+      "word": "dir",
+      "start": 19.982,
+      "end": 20.142,
+      "speaker": "0"
+    },
+    {
+      "word": "zehn",
+      "start": 20.142,
+      "end": 20.382,
+      "speaker": "0"
+    },
+    {
+      "word": "Gramm",
+      "start": 20.382,
+      "end": 20.542,
+      "speaker": "0"
+    },
+    {
+      "word": "Ballaststoff,",
+      "start": 20.542,
+      "end": 21.021,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde,",
+      "start": 21.021,
+      "end": 21.421,
+      "speaker": "0"
+    },
+    {
+      "word": "zwölf",
+      "start": 21.421,
+      "end": 21.74,
+      "speaker": "0"
+    },
+    {
+      "word": "Vitamine",
+      "start": 21.74,
+      "end": 22.23,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 22.38,
+      "end": 22.41,
+      "speaker": "0"
+    },
+    {
+      "word": "viele,",
+      "start": 22.41,
+      "end": 22.939,
+      "speaker": "0"
+    },
+    {
+      "word": "viele",
+      "start": 22.939,
+      "end": 23.099,
+      "speaker": "0"
+    },
+    {
+      "word": "weitere",
+      "start": 23.099,
+      "end": 23.419,
+      "speaker": "0"
+    },
+    {
+      "word": "Mineralstoffe",
+      "start": 23.419,
+      "end": 24.22,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 0.83,
+      "end": 2.78
+    },
+    {
+      "speaker": 0,
+      "start": 9.24,
+      "end": 11.43
+    },
+    {
+      "speaker": 0,
+      "start": 12.26,
+      "end": 15.01
+    },
+    {
+      "speaker": 0,
+      "start": 16.43,
+      "end": 17.62
+    },
+    {
+      "speaker": 0,
+      "start": 18.75,
+      "end": 22.23
+    },
+    {
+      "speaker": 0,
+      "start": 22.41,
+      "end": 24.22
+    }
+  ]
+}

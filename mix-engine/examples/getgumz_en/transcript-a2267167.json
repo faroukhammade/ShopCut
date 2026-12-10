@@ -1,0 +1,559 @@
+{
+  "duration": 41.15,
+  "task": "transcribe",
+  "text": "Three C T A s C T A one click the click below click below and get your owns click below and get your no and get yours now click below and get yours now C T A two tap to the shopping cart and try them guys ch guys tap to the shopping cart and try them Macht rein C T A three click below and get mark macks discount automatically click below and get the max discount",
+  "text_with_speakers": "<spk:0> Three C T A s C T A one click the click below click below and get your owns click below and get your no and get yours now click below and get yours now C T A two tap to the shopping cart and try them guys ch guys tap to the shopping cart and try them <spk:1> Macht rein <spk:0> C T A three <spk:1> click below and get mark macks discount automatically <spk:0> click below and get the max discount",
+  "words": [
+    {
+      "word": "Three",
+      "start": 0.65,
+      "end": 1.039,
+      "speaker": "0"
+    },
+    {
+      "word": "C",
+      "start": 1.039,
+      "end": 1.119,
+      "speaker": "0"
+    },
+    {
+      "word": "T",
+      "start": 1.119,
+      "end": 1.278,
+      "speaker": "0"
+    },
+    {
+      "word": "A",
+      "start": 1.278,
+      "end": 1.438,
+      "speaker": "0"
+    },
+    {
+      "word": "s",
+      "start": 1.438,
+      "end": 1.7,
+      "speaker": "0"
+    },
+    {
+      "word": "C",
+      "start": 2.78,
+      "end": 2.956,
+      "speaker": "0"
+    },
+    {
+      "word": "T",
+      "start": 2.956,
+      "end": 3.036,
+      "speaker": "0"
+    },
+    {
+      "word": "A",
+      "start": 3.036,
+      "end": 3.196,
+      "speaker": "0"
+    },
+    {
+      "word": "one",
+      "start": 3.196,
+      "end": 3.56,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 7.4,
+      "end": 7.671,
+      "speaker": "0"
+    },
+    {
+      "word": "the",
+      "start": 7.671,
+      "end": 7.9,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 8.47,
+      "end": 8.49,
+      "speaker": "0"
+    },
+    {
+      "word": "below",
+      "start": 8.49,
+      "end": 9.23,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 10.37,
+      "end": 10.627,
+      "speaker": "0"
+    },
+    {
+      "word": "below",
+      "start": 10.627,
+      "end": 11.107,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 11.107,
+      "end": 11.187,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 11.187,
+      "end": 11.426,
+      "speaker": "0"
+    },
+    {
+      "word": "your",
+      "start": 11.426,
+      "end": 11.586,
+      "speaker": "0"
+    },
+    {
+      "word": "owns",
+      "start": 11.586,
+      "end": 12,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 14.622,
+      "end": 14.63,
+      "speaker": "0"
+    },
+    {
+      "word": "below",
+      "start": 14.63,
+      "end": 15.422,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 15.422,
+      "end": 15.501,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 15.501,
+      "end": 15.661,
+      "speaker": "0"
+    },
+    {
+      "word": "your",
+      "start": 15.661,
+      "end": 15.821,
+      "speaker": "0"
+    },
+    {
+      "word": "no",
+      "start": 15.821,
+      "end": 16.2,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 17.1,
+      "end": 17.14,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 17.14,
+      "end": 17.579,
+      "speaker": "0"
+    },
+    {
+      "word": "yours",
+      "start": 17.579,
+      "end": 17.978,
+      "speaker": "0"
+    },
+    {
+      "word": "now",
+      "start": 17.978,
+      "end": 18.29,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 19.577,
+      "end": 19.58,
+      "speaker": "0"
+    },
+    {
+      "word": "below",
+      "start": 19.58,
+      "end": 20.216,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 20.216,
+      "end": 20.376,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 20.376,
+      "end": 20.615,
+      "speaker": "0"
+    },
+    {
+      "word": "yours",
+      "start": 20.615,
+      "end": 20.855,
+      "speaker": "0"
+    },
+    {
+      "word": "now",
+      "start": 20.855,
+      "end": 21.17,
+      "speaker": "0"
+    },
+    {
+      "word": "C",
+      "start": 22.054,
+      "end": 22.07,
+      "speaker": "0"
+    },
+    {
+      "word": "T",
+      "start": 22.07,
+      "end": 22.373,
+      "speaker": "0"
+    },
+    {
+      "word": "A",
+      "start": 22.373,
+      "end": 22.533,
+      "speaker": "0"
+    },
+    {
+      "word": "two",
+      "start": 22.533,
+      "end": 22.85,
+      "speaker": "0"
+    },
+    {
+      "word": "tap",
+      "start": 24.131,
+      "end": 24.19,
+      "speaker": "0"
+    },
+    {
+      "word": "to",
+      "start": 24.19,
+      "end": 24.451,
+      "speaker": "0"
+    },
+    {
+      "word": "the",
+      "start": 24.451,
+      "end": 24.531,
+      "speaker": "0"
+    },
+    {
+      "word": "shopping",
+      "start": 24.531,
+      "end": 24.85,
+      "speaker": "0"
+    },
+    {
+      "word": "cart",
+      "start": 24.85,
+      "end": 25.09,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 25.09,
+      "end": 25.25,
+      "speaker": "0"
+    },
+    {
+      "word": "try",
+      "start": 25.25,
+      "end": 25.569,
+      "speaker": "0"
+    },
+    {
+      "word": "them",
+      "start": 25.569,
+      "end": 25.76,
+      "speaker": "0"
+    },
+    {
+      "word": "guys",
+      "start": 27.4,
+      "end": 27.727,
+      "speaker": "0"
+    },
+    {
+      "word": "ch",
+      "start": 27.727,
+      "end": 28.286,
+      "speaker": "0"
+    },
+    {
+      "word": "guys",
+      "start": 28.286,
+      "end": 28.606,
+      "speaker": "0"
+    },
+    {
+      "word": "tap",
+      "start": 28.606,
+      "end": 28.766,
+      "speaker": "0"
+    },
+    {
+      "word": "to",
+      "start": 28.766,
+      "end": 28.845,
+      "speaker": "0"
+    },
+    {
+      "word": "the",
+      "start": 28.845,
+      "end": 29.005,
+      "speaker": "0"
+    },
+    {
+      "word": "shopping",
+      "start": 29.005,
+      "end": 29.325,
+      "speaker": "0"
+    },
+    {
+      "word": "cart",
+      "start": 29.325,
+      "end": 29.645,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 29.645,
+      "end": 29.724,
+      "speaker": "0"
+    },
+    {
+      "word": "try",
+      "start": 29.724,
+      "end": 29.964,
+      "speaker": "0"
+    },
+    {
+      "word": "them",
+      "start": 29.964,
+      "end": 30.26,
+      "speaker": "0"
+    },
+    {
+      "word": "Macht",
+      "start": 30.923,
+      "end": 30.97,
+      "speaker": "1"
+    },
+    {
+      "word": "rein",
+      "start": 30.97,
+      "end": 31.6,
+      "speaker": "1"
+    },
+    {
+      "word": "C",
+      "start": 31.47,
+      "end": 31.642,
+      "speaker": "0"
+    },
+    {
+      "word": "T",
+      "start": 31.642,
+      "end": 31.722,
+      "speaker": "0"
+    },
+    {
+      "word": "A",
+      "start": 31.722,
+      "end": 31.882,
+      "speaker": "0"
+    },
+    {
+      "word": "three",
+      "start": 31.882,
+      "end": 32.25,
+      "speaker": "0"
+    },
+    {
+      "word": "click",
+      "start": 32.441,
+      "end": 32.45,
+      "speaker": "1"
+    },
+    {
+      "word": "below",
+      "start": 32.45,
+      "end": 33.08,
+      "speaker": "1"
+    },
+    {
+      "word": "and",
+      "start": 33.08,
+      "end": 33.16,
+      "speaker": "1"
+    },
+    {
+      "word": "get",
+      "start": 33.16,
+      "end": 33.72,
+      "speaker": "1"
+    },
+    {
+      "word": "mark",
+      "start": 33.72,
+      "end": 34.199,
+      "speaker": "1"
+    },
+    {
+      "word": "macks",
+      "start": 34.199,
+      "end": 34.519,
+      "speaker": "1"
+    },
+    {
+      "word": "discount",
+      "start": 34.519,
+      "end": 34.998,
+      "speaker": "1"
+    },
+    {
+      "word": "automatically",
+      "start": 34.998,
+      "end": 35.72,
+      "speaker": "1"
+    },
+    {
+      "word": "click",
+      "start": 36.756,
+      "end": 36.84,
+      "speaker": "0"
+    },
+    {
+      "word": "below",
+      "start": 36.84,
+      "end": 37.555,
+      "speaker": "0"
+    },
+    {
+      "word": "and",
+      "start": 37.555,
+      "end": 37.715,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 37.715,
+      "end": 37.875,
+      "speaker": "0"
+    },
+    {
+      "word": "the",
+      "start": 37.875,
+      "end": 37.955,
+      "speaker": "0"
+    },
+    {
+      "word": "max",
+      "start": 37.955,
+      "end": 38.274,
+      "speaker": "0"
+    },
+    {
+      "word": "discount",
+      "start": 38.274,
+      "end": 38.83,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 0.65,
+      "end": 1.7
+    },
+    {
+      "speaker": 0,
+      "start": 2.78,
+      "end": 3.56
+    },
+    {
+      "speaker": 0,
+      "start": 7.4,
+      "end": 7.9
+    },
+    {
+      "speaker": 0,
+      "start": 8.49,
+      "end": 9.23
+    },
+    {
+      "speaker": 0,
+      "start": 10.37,
+      "end": 12
+    },
+    {
+      "speaker": 0,
+      "start": 14.63,
+      "end": 16.2
+    },
+    {
+      "speaker": 0,
+      "start": 17.14,
+      "end": 18.29
+    },
+    {
+      "speaker": 0,
+      "start": 19.58,
+      "end": 21.17
+    },
+    {
+      "speaker": 0,
+      "start": 22.07,
+      "end": 22.85
+    },
+    {
+      "speaker": 0,
+      "start": 24.19,
+      "end": 25.76
+    },
+    {
+      "speaker": 0,
+      "start": 27.4,
+      "end": 30.26
+    },
+    {
+      "speaker": 1,
+      "start": 30.97,
+      "end": 31.6
+    },
+    {
+      "speaker": 0,
+      "start": 31.47,
+      "end": 32.25
+    },
+    {
+      "speaker": 1,
+      "start": 32.45,
+      "end": 35.72
+    },
+    {
+      "speaker": 0,
+      "start": 36.84,
+      "end": 38.83
+    }
+  ]
+}

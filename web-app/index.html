@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopCut – App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0C0C0E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShopCut">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'DM Sans';font-weight:400;src:url(a/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(a/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(a/dm-sans-latin-700-normal.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#050506;font-family:'DM Sans',sans-serif;color:#F4F4F5}
+body{display:flex;align-items:center;justify-content:center;gap:56px}
+.info{max-width:330px}.info h1{font-size:34px;letter-spacing:-1px;margin:0 0 10px}.info h1 b{color:#22C97A}
+.info p{color:#A3A3AD;line-height:1.55;font-size:15px}.info ol{color:#D4D4DA;line-height:1.9;padding-left:20px;font-size:14px}
+.phone{width:410px;height:864px;border-radius:58px;border:10px solid #26262B;background:#0C0C0E;overflow:hidden;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+#app{position:absolute;inset:0;overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#0C0C0E;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.body{flex:1;overflow-y:auto;padding:0 18px 110px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.hd{display:flex;align-items:center;gap:12px;padding:52px 18px 14px}
+.hd h2{margin:0;font-size:24px;letter-spacing:-.5px;flex:1}.hd .sub{color:#8A8A94;font-size:13px;margin-top:2px}
+.bk{width:42px;height:42px;border-radius:21px;background:#17171A;border:1px solid #2A2A2F;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#17171A;border:1px solid #2A2A2F;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700}
+.card{background:#17171A;border:1px solid #2A2A2F;border-radius:22px;padding:16px;margin-bottom:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:27px;border:0;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;width:100%;background:#22C97A;color:#04140B}
+.btn.sec{background:#17171A;color:#F4F4F5;border:1px solid #2A2A2F}.btn.or{background:#FF7A1A;color:#1A0A00}.btn.sm{height:42px;font-size:14px;width:auto;padding:0 18px}
+.muted{color:#8A8A94}.g{color:#22C97A}.small{font-size:12px}
+.nav{position:absolute;left:12px;right:12px;bottom:14px;height:72px;border-radius:36px;background:rgba(23,23,26,.96);border:1px solid #2A2A2F;display:flex;align-items:center;justify-content:space-around;padding:0 8px;backdrop-filter:blur(10px);z-index:5}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#8A8A94;text-decoration:none;width:62px;cursor:pointer}
+.nav a.on{color:#F4F4F5;font-weight:700}.nav svg{width:22px;height:22px}
+.nav .plus{width:56px;height:56px;border-radius:28px;background:#22C97A;color:#04140B;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:500;margin-top:-4px}
+.row{display:flex;align-items:center;gap:12px}
+.pj{display:flex;gap:14px;align-items:center;cursor:pointer}
+.pj .th{width:64px;height:84px;border-radius:14px;background:#2A2A2F center/cover;flex-shrink:0}
+.badge{display:inline-flex;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.prog{height:8px;border-radius:4px;background:#2A2A2F;overflow:hidden}.prog i{display:block;height:100%;background:#22C97A;border-radius:4px;transition:width .3s}
+.part{border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid #2A2A2F;background:#17171A}
+.part .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dot{width:12px;height:12px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid .v{aspect-ratio:9/16;border-radius:12px;background:#2A2A2F center/cover;position:relative;cursor:pointer}
+.grid .v span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:8px}
+.prod{border-radius:24px;padding:18px;position:relative;overflow:hidden;margin-bottom:12px;cursor:pointer;min-height:150px}
+.prod img.pk{position:absolute;right:10px;bottom:-6px;height:150px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1D1D21;border-radius:28px 28px 0 0;padding:14px 20px 34px;z-index:10;animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:9}
+.apps{display:flex;justify-content:space-between;margin:16px 0}
+.apps div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer}
+.apps i{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-style:normal;border:1px solid #3A3A40}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#22C97A;color:#04140B;font-weight:700;font-size:13px;padding:10px 16px;border-radius:18px;z-index:30;white-space:nowrap}
+input.t{width:100%;height:50px;border-radius:14px;background:#17171A;border:1px solid #2A2A2F;color:#F4F4F5;padding:0 14px;font-family:inherit;font-size:15px}
+.tabsel{display:flex;background:#17171A;border:1px solid #2A2A2F;border-radius:16px;padding:4px;gap:4px}
+.tabsel div{flex:1;text-align:center;padding:9px;border-radius:12px;font-size:13px;color:#8A8A94;cursor:pointer}.tabsel div.on{background:#2A2A2F;color:#F4F4F5;font-weight:700}
+.rec{position:absolute;inset:0;background:#000}
+.rec video,.rec .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec .ph{background:linear-gradient(180deg,#2a2a2f,#111);display:flex;align-items:flex-end;justify-content:center;color:#8A8A94;font-size:13px;text-align:center;padding:40px 40px 170px;line-height:1.45}
+.tp{position:absolute;left:14px;right:14px;top:110px;background:rgba(12,12,14,.78);border-radius:22px;padding:16px 18px;backdrop-filter:blur(6px)}
+.tp .l{font-size:24px;font-weight:700;line-height:1.3}
+.recbtn{width:86px;height:86px;border-radius:43px;border:6px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.recbtn i{width:62px;height:62px;border-radius:31px;background:#E5484D;transition:all .2s}.recbtn.on i{width:34px;height:34px;border-radius:8px}
+.day{flex:1;border-radius:16px;background:#17171A;border:1px solid #2A2A2F;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.day.on{border-color:#22C97A}.day .tt{font-size:11px;color:#A3A3AD;font-weight:700}.day .th{width:34px;height:60px;border-radius:8px;background:#2A2A2F center/cover}
+.plan{width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:cover}
+@media (max-width:600px){body{display:block}.info{display:none}.phone{width:100vw;height:100svh;border:0;border-radius:0;box-shadow:none}.hd{padding-top:max(18px,env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<div class="info">
+  <h1>Shop<b>Cut</b> – die App im Browser</h1>
+  <p>Klickbarer Prototyp im Handy-Format. Alles ist bedienbar – am Handy öffnet „Aufnehmen“ die echte Kamera, „Hochladen“ deine Galerie.</p>
+  <ol><li>Kostenlos starten & anmelden</li><li>Projekte → Neues Projekt</li><li>Produkt wählen (z. B. GetGumz)</li><li>Anzahl Hooks, Hauptteile, CTAs wählen (max. 5) – Sicherheits-Score</li><li>Clip für Clip aufnehmen oder hochladen</li><li>Mix-Engine erstellt die Videos</li><li>Bearbeiten · Planer · Teilen → TikTok</li></ol>
+  <p class="small">Die Verarbeitung zeigt im Prototyp das echte GetGumz-Ergebnis – in der fertigen App rendert der Server deine eigenen Videos.</p>
+</div>
+<div class="phone"><div id="app"></div></div>
+<input type="file" id="fileUp" accept="video/*" multiple style="display:none">
+<input type="file" id="fileImg" accept="image/*" multiple style="display:none">
+<input type="file" id="fileCam" accept="video/*" capture="user" style="display:none">
+<script>
+const S={user:null,credits:240,plan:'Gratis',
+ projects:[{id:'gg',name:'GetGumz Fibre Gummies',brand:'GetGumz',status:'fertig',videos:6,img:'v/gg1.jpg',date:'Heute'},
+           {id:'more',name:'More Zerup',brand:'More',status:'aufnahme',videos:0,img:'',date:'Gestern',done:{hooks:true,mains:false,ctas:false}}],
+ draft:null};
+const PRODUCTS={getgumz:{name:'GetGumz Fibre Gummies',brand:'GetGumz',bg:'#2F6B32',logo:'a/getgumz_logo_white.png',pack:'a/getgumz_pack.png',earn:'6,00 €',pct:'≈ 15 %',price:'39,90 €',
+   script:{hooks:['Mein Snack für 10 g Ballaststoffe am Tag.','Ballaststoffe – aber als Fruchtgummi?','Black Week: gerade 22 % günstiger!','Ich hab einen Snack gefunden, der satt macht.','Warum isst eigentlich keiner genug Ballaststoffe?'],
+           mains:['Nur 6 Fruchtgummis liefern dir 10 g Ballaststoffe.','Sie schmecken nach grünem Apfel.','3 morgens, 3 abends – fertig.','Kein Shake, kein Pulver – einfach naschen.','Ich nehme sie jeden Tag mit ins Büro.'],
+           ctas:['Unten links im Warenkorb!','Schreibt mir, wie teuer es bei euch war.','Jetzt im TikTok Shop testen.','Folg mir für Teil 2!','Probier sie aus und sag mir, wie du sie findest.']},tags:'#getgumz #ballaststoffe #tiktokshop #fruchtgummi #fyp #shopycut'},
+ more:{name:'More Zerup',brand:'More',bg:'#E8323C',logo:'a/more_logo_white.png',pack:'a/zerup_pack.png',earn:'0,57 €',pct:'10 %',price:'5,69 €',
+   script:{hooks:['0,00 Cent Zucker – aber schmeckt?','Ich teste 3 Sorten Zerup.','Sirup ohne Zucker – geht das?','Mein Wasser-Hack für den Sommer.','Welche Sorte ist die beste?'],
+           mains:['Ein Schuss ins Wasser und fertig.','Pfirsich-Eistee ist mein Favorit.','Passt auch in Joghurt und Kaffee.','Kalt oder mit Sprudel – beides lecker.','Eine Flasche hält richtig lange.'],
+           ctas:['Link unten links!','Welche Sorte soll ich als Nächstes testen?','Jetzt im TikTok Shop.','Folg mir für mehr Tests.','Schreib mir deine Lieblingssorte.']},tags:'#morenutrition #zerup #tiktokshop #fyp #shopycut'},
+ miralina:{name:"Miralina's Halal Mix",brand:"Miralina's",bg:'#D9367A',logo:'',pack:'a/miralina_bag.jpg',earn:'0,46 €',pct:'#1 Bestseller',price:'4,60 €',
+   script:{hooks:['Halal Süßigkeiten, die wirklich schmecken?','Der Snack-Mix, den alle wollen.','Ich teste den Bestseller.','Endlich Gummis, die halal sind.','Mein neuer Lieblings-Mix.'],
+           mains:['Alles halal, alles bunt.','Sauer, süß und fruchtig gemischt.','Perfekt zum Teilen.','Die Tüte ist richtig groß.','Meine Favoriten: die sauren.'],
+           ctas:['Unten links im Warenkorb!','Welche magst du am liebsten?','Jetzt im TikTok Shop.','Folg mir für Teil 2.','Schreib mir, was ich als Nächstes teste.']},tags:'#halal #süßigkeiten #tiktokshop #fyp #shopycut'}};
+const PARTS=[['hooks','Hooks','#22C97A','Hook'],['mains','Hauptteile','#6EC1FF','Hauptteil'],['ctas','CTAs','#C9A7FF','CTA']];
+const PK={hooks:'h',mains:'m',ctas:'c'};
+const app=document.getElementById('app');
+const IC={proj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.6 6.7 19.4l1.1-6L3.4 9.3l6-.8z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#17171A"/><rect x="22" y="24" width="28" height="50" rx="6" fill="#22C97A" transform="rotate(-14 36 49)"/><rect x="36" y="22" width="28" height="50" rx="6" fill="#6EC1FF"/><rect x="50" y="24" width="28" height="50" rx="6" fill="#C9A7FF" transform="rotate(14 64 49)"/><path d="M44 42 v14 l12 -7 z" fill="#0C0C0E"/></svg>`;
+function nav(on){const t=[['projects','Projekte',IC.proj],['recommended','Empfohlen',IC.star],['+','',''],['planner','Planer',IC.cal],['profile','Profil',IC.user]];
+ return '<div class="nav">'+t.map(([r,l,i])=>r==='+'?'<a onclick="newProject()"><div class="plus">+</div></a>':`<a class="${on===r?'on':''}" href="#${r}">${i}${l}</a>`).join('')+'</div>';}
+function hd(title,sub,back,right){return `<div class="hd">${back?`<div class="bk" onclick="${back==='hist'?'history.back()':`go('${back}')`}">‹</div>`:''}<div style="flex:1"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div>${right||''}</div>`;}
+function cr(){return `<span class="chip" onclick="go('credits')" style="cursor:pointer">⚡ ${S.credits}</span>`;}
+function go(r){location.hash=r;}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;app.appendChild(d);setTimeout(()=>d.remove(),1800);}
+function sheet(html){const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;const s=document.createElement('div');s.className='sheet';s.innerHTML='<div style="width:46px;height:5px;border-radius:3px;background:#3A3A40;margin:0 auto 14px"></div>'+html;app.appendChild(sh);app.appendChild(s);}
+function closeSheet(){app.querySelectorAll('.sheet,.shade').forEach(x=>x.remove());}
+
+// ---------------- screens
+const R={};
+R.welcome=()=>`<div class="scr" style="justify-content:space-between;padding:80px 26px 40px;background:radial-gradient(circle at 50% 30%,rgba(34,201,122,.22),transparent 60%),#0C0C0E">
+ <div style="text-align:center;margin-top:40px">${LOGO(110)}<div style="font-size:46px;font-weight:700;letter-spacing:-2px;margin-top:14px">Shop<span class="g">Cut</span></div>
+ <div style="font-size:22px;font-weight:700;margin-top:26px;line-height:1.25">3 Videos rein.<br><span class="g">Bis zu 125 Videos raus.</span></div>
+ <p class="muted" style="margin-top:14px;line-height:1.5">Für TikTok-Shop-Creator. Aufnehmen, ShopCut schneidet und kombiniert – du postest.</p></div>
+ <div><button class="btn" onclick="go('login')">Kostenlos starten</button><button class="btn sec" style="margin-top:10px" onclick="go('login')">Ich habe schon ein Konto</button>
+ <p class="muted small" style="text-align:center;margin-top:14px">20 Gratis-Credits jeden Monat · keine Kreditkarte</p></div></div>`;
+R.login=()=>`<div class="scr">${hd('Konto erstellen','In 10 Sekunden startklar','welcome')}<div class="body">
+ <button class="btn sec" onclick="login()" style="margin-top:6px"><b style="font-size:18px">G</b> Mit Google fortfahren</button>
+ <button class="btn sec" onclick="login()" style="margin-top:10px"> Mit Apple fortfahren</button>
+ <div class="muted small" style="text-align:center;margin:18px 0">oder mit E-Mail</div>
+ <input class="t" placeholder="E-Mail" value="farok@beispiel.de"><input class="t" type="password" placeholder="Passwort" value="12345678" style="margin-top:10px">
+ <button class="btn" style="margin-top:16px" onclick="login()">Weiter</button>
+ <p class="muted small" style="text-align:center;margin-top:16px;line-height:1.5">Mit „Weiter“ akzeptierst du die AGB und den Datenschutz.</p></div></div>`;
+function login(){S.user={name:'Farok'};go('projects');setTimeout(()=>toast('Willkommen! 20 Gratis-Credits gutgeschrieben'),300);}
+
+R.projects=()=>`<div class="scr">${hd('Projekte','Hallo '+(S.user?S.user.name:'')+' 👋','',cr())}<div class="body">
+ <div class="card" onclick="newProject()" style="cursor:pointer;display:flex;align-items:center;gap:14px;border-style:dashed;border-color:#3A3A40">
+   <div style="width:52px;height:52px;border-radius:16px;background:#22C97A;color:#04140B;font-size:30px;display:flex;align-items:center;justify-content:center">+</div>
+   <div><b style="font-size:16px">Neues Projekt</b><div class="muted small">Hooks, Hauptteile & CTAs aufnehmen oder hochladen</div></div></div>
+ <div class="muted small" style="margin:18px 0 10px;font-weight:700;letter-spacing:.5px">DEINE PROJEKTE</div>
+ ${S.projects.map(p=>`<div class="card pj" onclick="openProject('${p.id}')"><div class="th" style="background-image:url(${p.img||''});${p.img?'':'background:'+(PRODUCTS[p.id]||{bg:'#2A2A2F'}).bg}"></div>
+   <div style="flex:1;min-width:0"><b style="font-size:15px">${p.name}</b><div class="muted small" style="margin-top:3px">${p.date}</div>
+   <div style="margin-top:8px">${p.status==='fertig'?`<span class="badge" style="background:rgba(34,201,122,.15);color:#22C97A">✓ ${p.videos} Videos fertig</span>`:p.status==='render'?`<span class="badge" style="background:rgba(110,193,255,.15);color:#6EC1FF">Wird erstellt …</span>`:`<span class="badge" style="background:rgba(255,122,26,.15);color:#FF9A4D">Aufnahme ${Object.values(p.done||{}).filter(Boolean).length}/3</span>`}</div></div><div class="muted" style="font-size:22px">›</div></div>`).join('')}
+ </div>${nav('projects')}</div>`;
+function freshDraft(product){return {id:'p'+Date.now(),product,plan:{h:3,m:3,c:3,i:1,n:null},imgs:[],clips:{hooks:[],mains:[],ctas:[]}};}
+function openProject(id){const p=S.projects.find(x=>x.id===id);if(p.status==='fertig'){go('results-'+id);return;}
+ if(!S.draft||S.draft.id!==id){S.draft=freshDraft(id==='more'?'more':'getgumz');S.draft.id=id;if(id==='more'){S.draft.plan={h:3,m:3,c:3,i:2,n:null};S.draft.clips.hooks=[0,1,2].map(k=>({name:'Hook '+(k+1),dur:'0:0'+(6+k)}));}}
+ go('new3');}
+function newProject(){S.draft=freshDraft(null);go('new1');}
+
+R.new1=()=>`<div class="scr">${hd('Neues Projekt','Schritt 1 von 4 · Produkt','projects')}<div class="body">
+ <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin-bottom:10px">AUS „EMPFOHLEN“ – MIT FERTIGEM SKRIPT</div>
+ ${Object.entries(PRODUCTS).map(([k,p])=>`<div class="card pj" onclick="pickProduct('${k}')" style="${S.draft&&S.draft.product===k?'border-color:#22C97A':''}"><div class="th" style="width:56px;height:56px;background:${p.bg} url(${p.pack}) center/contain no-repeat"></div><div style="flex:1"><b>${p.name}</b><div class="small g" style="margin-top:3px">Du verdienst ${p.earn} pro Verkauf</div></div><div style="font-size:20px">${S.draft&&S.draft.product===k?'✓':'›'}</div></div>`).join('')}
+ <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin:18px 0 10px">ODER EIGENES PRODUKT</div>
+ <div class="card"><input class="t" placeholder="Link zum Produkt im TikTok Shop"><div class="row" style="margin-top:10px"><div class="btn sec sm" onclick="addImgs()" style="flex:1">📷 Produktbilder</div><div class="btn sec sm" style="flex:1" onclick="pickProduct('own')">Übernehmen</div></div>
+ <div class="muted small" style="margin-top:10px">Bei eigenen Produkten schreibst du deinen Text selbst – Vorlagen helfen dir.</div></div>
+ <button class="btn" style="margin-top:8px" onclick="S.draft.product?go('new2'):toast('Bitte ein Produkt wählen')">Weiter</button></div></div>`;
+function pickProduct(k){S.draft.product=k==='own'?'getgumz':k;render();}
+
+// ---------- Schritt 2: wie viele Clips? + Sicherheits-Score
+const maxOf=pl=>pl.h*pl.m*pl.c;
+const countOf=pl=>pl.n==null?maxOf(pl):Math.max(1,Math.min(pl.n,maxOf(pl)));
+function score(pl){const f=v=>Math.min(v,5)/5;const variety=35*f(pl.h)+20*f(pl.m)+10*f(pl.c)+20*f(pl.i)+5;const bonus=(1-countOf(pl)/maxOf(pl))*30;return Math.max(1,Math.min(99,Math.round(variety+bonus)));}
+function scoreInfo(pl){const sc=score(pl);return {sc,color:sc>=75?'#3DDC84':sc>=45?'#FF9F43':'#FF4D4D',label:sc>=75?'Sicher':sc>=45?'Mäßig':'Riskant'};}
+function tipOf(pl){const sc=score(pl),n=countOf(pl);let best=null;const names={h:'1 Hook mehr',m:'1 Hauptteil mehr',c:'1 CTA mehr',i:'1 Produktbild mehr'};
+ ['h','m','c','i'].forEach(k=>{if(pl[k]>=5)return;const v=score({...pl,[k]:pl[k]+1,n});if(!best||v>best.v)best={t:names[k],v};});
+ if(n>1){const fewer=Math.max(1,Math.round(n*.8));const v=score({...pl,n:fewer});if(!best||v>best.v)best={t:'nur '+fewer+' statt '+n+' Videos',v};}
+ return (!best||best.v<=sc)?'Top! Mehr Abwechslung geht kaum.':'Tipp: '+best.t+' → '+best.v+' %';}
+function gauge(pl,big){const {sc,color,label}=scoreInfo(pl);const w=big?220:120,r=w/2-14;
+ return `<div style="position:relative;width:${w}px;height:${w/2+8}px;margin:0 auto"><svg width="${w}" height="${w/2+8}" viewBox="0 0 ${w} ${w/2+8}"><path d="M14 ${w/2} A ${r} ${r} 0 0 1 ${w-14} ${w/2}" fill="none" stroke="#2A2A2F" stroke-width="${big?16:10}" stroke-linecap="round"/><path d="M14 ${w/2} A ${r} ${r} 0 0 1 ${w-14} ${w/2}" fill="none" stroke="${color}" stroke-width="${big?16:10}" stroke-linecap="round" style="stroke-dasharray:${(Math.PI*r*sc/100).toFixed(1)} 999;transition:stroke-dasharray .3s"/></svg>
+  <div style="position:absolute;left:0;right:0;bottom:0;text-align:center"><div style="font-size:${big?40:22}px;font-weight:700;line-height:1;letter-spacing:-1px">${sc}%</div><div style="font-size:${big?13:11}px;font-weight:700;color:${color};margin-top:2px">${label}</div></div></div>`;}
+R.new2=()=>{const d=S.draft,pl=d.plan,p=PRODUCTS[d.product]||PRODUCTS.getgumz,max=maxOf(pl),n=countOf(pl);
+ const row=(k,lab,c,key)=>`<div style="margin-top:14px"><div class="row" style="gap:8px"><span class="dot" style="background:${c}"></span><b style="flex:1;font-size:15px">${lab}</b><span class="muted small">max. 5</span></div>
+  <div class="row" style="margin-top:8px;gap:8px"><div class="bk" style="width:38px;height:38px" onclick="setPlan('${key}',-1)">−</div>
+   <div style="flex:1;display:flex;justify-content:space-between">${[1,2,3,4,5].map(x=>`<div onclick="setPlan('${key}',0,${x})" style="width:38px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;${x<=pl[key]?`background:${c};color:#0C0C0E`:'border:2px solid #3A3A40;color:#6E6E78'}">${x}</div>`).join('')}</div>
+   <div class="bk" style="width:38px;height:38px" onclick="setPlan('${key}',1)">+</div></div></div>`;
+ return `<div class="scr">${hd('Clips planen','Schritt 2 von 4 · '+p.name,'new1')}<div class="body">
+ <div class="card" style="text-align:center"><div class="muted small" style="font-weight:700;margin-bottom:8px;text-align:left">Sicherheits-Score</div>${gauge(pl,true)}
+  <div class="small" style="margin-top:10px;color:#D4D4DA">${tipOf(pl)}</div></div>
+ <div class="card"><b>Wie viele Clips nimmst du auf?</b><div class="muted small" style="margin-top:4px">Mehr verschiedene Clips = mehr Abwechslung = sicherer.</div>
+  ${PARTS.map(([k,l,c])=>row(k,l,c,PK[k])).join('')}
+  <div style="margin-top:14px"><div class="row" style="gap:8px"><span class="dot" style="background:#F2F2F2"></span><b style="flex:1;font-size:15px">Produktbilder</b><span class="muted small">${pl.i} von 5</span></div>
+   <div class="row" style="margin-top:8px;gap:8px">${[0,1,2,3,4].map(x=>{const src=x===0?p.pack:(d.imgs[x-1]||'');return x<pl.i?`<div style="width:52px;height:52px;border-radius:12px;background:${x===0?p.bg:'#2A2A2F'} url(${src}) center/${x===0?'contain':'cover'} no-repeat;border:2px solid #F2F2F2"></div>`:`<div onclick="addImgs()" style="width:52px;height:52px;border-radius:12px;border:2px dashed #3A3A40;display:flex;align-items:center;justify-content:center;color:#6E6E78;font-size:22px;cursor:pointer">+</div>`;}).join('')}</div>
+   <div class="muted small" style="margin-top:6px">Mehr Bilder = mehr Abwechslung in den Videos.</div></div></div>
+ <div class="card"><b>Wie viele Videos?</b><div class="muted small" style="margin-top:4px">${pl.h} × ${pl.m} × ${pl.c} = <b style="color:#F4F4F5">${max}</b> Videos möglich</div>
+  <div class="row" style="margin-top:10px"><input type="range" min="1" max="${max}" value="${n}" style="flex:1;accent-color:#22C97A" oninput="S.draft.plan.n=+this.value;liveScore()" onchange="render()"><b id="nv" style="font-size:22px;width:40px;text-align:right">${n}</b></div>
+  <div class="row" style="justify-content:space-between;margin-top:4px"><span class="small g" style="font-weight:700">↓ Weniger Videos = sicherer</span><span class="muted small" id="nc">${n} Credits</span></div></div>
+ <button class="btn" onclick="go('new3')">Weiter · ${pl.h+pl.m+pl.c} Clips aufnehmen</button></div></div>`;};
+function setPlan(k,d,v){const pl=S.draft.plan;pl[k]=Math.max(k==='i'?0:1,Math.min(5,v!=null?v:pl[k]+d));if(pl.n!=null&&pl.n>maxOf(pl))pl.n=null;
+ ['hooks','mains','ctas'].forEach(x=>{const lim=pl[PK[x]];if(S.draft.clips[x].length>lim)S.draft.clips[x].length=lim;});render();}
+function liveScore(){const pl=S.draft.plan,n=countOf(pl);document.getElementById('nv').textContent=n;document.getElementById('nc').textContent=n+' Credits';
+ const card=document.querySelector('.card');card.innerHTML=`<div class="muted small" style="font-weight:700;margin-bottom:8px;text-align:left">Sicherheits-Score</div>${gauge(pl,true)}<div class="small" style="margin-top:10px;color:#D4D4DA">${tipOf(pl)}</div>`;}
+function addImgs(){document.getElementById('fileImg').click();}
+document.getElementById('fileImg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!S.draft)return;fs.forEach(f=>{if(S.draft.imgs.length<4)S.draft.imgs.push(URL.createObjectURL(f));});
+ S.draft.plan.i=Math.min(5,Math.max(S.draft.plan.i,1+S.draft.imgs.length));render();toast(fs.length+' Bild(er) hinzugefügt');};
+
+// ---------- Schritt 3: aufnehmen – alle Hooks, dann alle Hauptteile, dann alle CTAs
+const need=k=>S.draft.plan[PK[k]];
+const doneN=k=>S.draft.clips[k].slice(0,need(k)).filter(Boolean).length;
+const firstEmpty=k=>{for(let i=0;i<need(k);i++)if(!S.draft.clips[k][i])return i;return -1;};
+const allDone=()=>PARTS.every(([k])=>doneN(k)===need(k));
+function circles(k,c,size,cur){return [...Array(need(k))].map((_,i)=>{const ok=!!S.draft.clips[k][i];return `<div onclick="recAt('${k}',${i})" style="width:${size}px;height:${size}px;border-radius:${size/2}px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${size*.38}px;cursor:pointer;flex-shrink:0;${ok?`background:${c};color:#0C0C0E`:`border:2.5px solid ${i===cur?c:'#3A3A40'};color:${i===cur?'#fff':'#8A8A94'}`};${i===cur?`box-shadow:0 0 0 4px ${c}44`:''}">${ok?'✓':i+1}</div>`;}).join('');}
+R.new3=()=>{const d=S.draft,p=PRODUCTS[d.product]||PRODUCTS.getgumz,pl=d.plan;const tot=pl.h+pl.m+pl.c,dn=PARTS.reduce((a,[k])=>a+doneN(k),0);
+ let nextPart=PARTS.find(([k])=>doneN(k)<need(k));
+ return `<div class="scr">${hd('Aufnehmen','Schritt 3 von 4 · '+p.name,'new2')}<div class="body">
+ <div class="card" style="background:rgba(34,201,122,.08);border-color:rgba(34,201,122,.3)"><b>So geht's</b><div class="muted small" style="margin-top:6px;line-height:1.5">Erst alle Hooks nacheinander, dann alle Hauptteile, dann alle CTAs. Jeder Kreis ist ein Clip – der Teleprompter zeigt dir den Text. Kreis antippen = diesen Clip (neu) aufnehmen.</div></div>
+ ${PARTS.map(([k,l,c])=>`<div class="part"><div class="top"><div class="dot" style="background:${c}"></div><b style="flex:1">${l}</b><span class="badge" style="${doneN(k)===need(k)?'background:rgba(34,201,122,.15);color:#22C97A':'background:#2A2A2F;color:#A3A3AD'}">${doneN(k)===need(k)?'✓ ':''}${doneN(k)}/${need(k)}</span></div>
+  <div style="display:flex;gap:10px;margin-bottom:12px">${circles(k,c,46,-1)}</div>
+  ${doneN(k)<need(k)?`<div class="row"><div class="btn sm" style="flex:1;background:${c};color:#0C0C0E" onclick="recAt('${k}',firstEmpty('${k}'))">● ${doneN(k)?'Weiter':'Alle aufnehmen'}</div><div class="btn sec sm" onclick="upload('${k}')">⇪ Hochladen</div></div>`:`<div class="muted small">Fertig – Kreis antippen, um einen Clip neu aufzunehmen.</div>`}</div>`).join('')}
+ <div class="card row" style="padding:12px 16px">${gauge(pl,false)}<div style="flex:1"><b>${countOf(pl)} Videos</b><div class="muted small" style="margin-top:2px">${pl.h} Hooks × ${pl.m} Hauptteile × ${pl.c} CTAs</div><div class="small g" style="margin-top:6px;cursor:pointer;font-weight:700" onclick="go('new2')">Ändern</div></div></div>
+ <button class="btn" style="${allDone()?'':'opacity:.45'}" onclick="${allDone()?"go('new4')":`toast('Noch ${tot-dn} Clip(s) fehlen')`}">Weiter · ${dn}/${tot} Clips</button>
+ <div class="muted small" style="text-align:center;margin-top:10px;cursor:pointer" onclick="demoFill()">Demo: alle Clips als aufgenommen markieren</div></div></div>`;};
+function demoFill(){PARTS.forEach(([k,,,one])=>{for(let i=0;i<need(k);i++)if(!S.draft.clips[k][i])S.draft.clips[k][i]={name:one+' '+(i+1),dur:'0:0'+(5+i)};});render();}
+function recAt(k,i){if(i<0)i=0;S.recIdx=i;S.recDone=false;if((location.hash||'').slice(1)==='record-'+k){refreshRec();return;}go('record-'+k);}
+let upPart=null;
+function upload(k){upPart=k;document.getElementById('fileUp').click();}
+document.getElementById('fileUp').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!upPart||!S.draft)return;let c=0;
+ fs.forEach(f=>{const i=firstEmpty(upPart);if(i<0)return;S.draft.clips[upPart][i]={name:f.name,dur:'fertig',url:URL.createObjectURL(f)};c++;});upPart=null;render();toast(c+' Clip(s) hochgeladen ✓');};
+
+// recording: one clip after the other, teleprompter shows the current line
+let stream=null,recorder=null,chunks=[],recT=0,recIv=null,line=0;
+function recInner(part){const p=PRODUCTS[S.draft.product]||PRODUCTS.getgumz;const L=p.script[part]||[];const lab=PARTS.find(x=>x[0]===part);const i=S.recIdx||0,N=need(part);
+ if(i>=N||allPartDone(part)&&S.recDone){const nx=PARTS.find(([k])=>doneN(k)<need(k));
+  return `<div class="tp" style="text-align:center"><div style="font-size:44px">✓</div><div class="l">Alle ${N} ${lab[1]} fertig!</div>
+   ${nx?`<div class="btn" style="margin-top:16px;background:${nx[2]};color:#0C0C0E" onclick="S.recDone=false;recAt('${nx[0]}',firstEmpty('${nx[0]}'))">Weiter: ${nx[1]} aufnehmen →</div>`:`<div class="btn" style="margin-top:16px" onclick="stopCam();go('new4')">Alle Clips fertig – weiter →</div>`}
+   <div class="btn sec" style="margin-top:10px" onclick="S.recDone=false;stopCam();go('new3')">Zur Übersicht</div></div>`;}
+ const t=L[i]||('Eigener '+lab[3]+' – sag es in deinen Worten.'),nxt=L[i+1];
+ return `<div style="position:absolute;top:104px;left:14px;right:14px;display:flex;gap:8px;justify-content:center">${circles(part,lab[2],34,i)}</div>
+  <div class="tp" style="top:156px"><div class="small" style="font-weight:700;letter-spacing:.5px;color:${lab[2]}">${lab[3].toUpperCase()} ${i+1} VON ${N} · TELEPROMPTER</div>
+   <div class="l" style="margin-top:10px;color:#fff">${t}</div>${nxt&&i+1<N?`<div class="small muted" style="margin-top:10px">Danach: ${nxt}</div>`:''}</div>`;}
+function allPartDone(k){return doneN(k)===need(k);}
+R.record=(part)=>{const lab=PARTS.find(x=>x[0]===part);
+ return `<div class="scr rec"><video id="cam" autoplay playsinline muted style="transform:scaleX(-1)"></video><div class="ph" id="camph">Kamera wird gestartet …</div>
+ <div style="position:absolute;top:50px;left:14px;right:14px;display:flex;align-items:center;gap:10px"><div class="bk" onclick="stopCam();go('new3')">‹</div><span class="chip" style="background:${lab[2]};color:#0C0C0E;border:0">${lab[1]}</span><span style="flex:1"></span><span class="chip" id="rtime" style="background:rgba(0,0,0,.5)">0:00</span></div>
+ <div id="recin">${recInner(part)}</div>
+ <div id="recbar" style="position:absolute;left:0;right:0;bottom:46px;display:flex;align-items:center;justify-content:space-around">
+  <div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:12px;text-align:center" onclick="skipClip('${part}')">Über-<br>springen</div>
+  <div class="recbtn" id="rb" onclick="toggleRec('${part}')"><i></i></div>
+  <div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:13px" onclick="camPart='${part}';document.getElementById('fileCam').click()">📷 App</div></div></div>`;};
+function refreshRec(){const part=(location.hash||'').slice(1).split('-')[1];const el=document.getElementById('recin');if(el)el.innerHTML=recInner(part);const rb=document.getElementById('recbar');if(rb)rb.style.display=(S.recIdx>=need(part)||S.recDone)?'none':'flex';const t=document.getElementById('rtime');if(t)t.textContent='0:00';}
+function saved(part,clip){const i=S.recIdx||0;S.draft.clips[part][i]=clip;toast(PARTS.find(x=>x[0]===part)[3]+' '+(i+1)+' gespeichert ✓');
+ const nx=firstEmpty(part);if(nx<0){S.recDone=true;S.recIdx=need(part);}else S.recIdx=nx;refreshRec();}
+function skipClip(part){const N=need(part);let i=(S.recIdx||0)+1;while(i<N&&S.draft.clips[part][i])i++;if(i>=N){const f=firstEmpty(part);if(f<0||f===S.recIdx){toast('Das ist der letzte offene Clip');return;}i=f;}S.recIdx=i;refreshRec();}
+async function startCam(){const ph=document.getElementById('camph');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});const v=document.getElementById('cam');v.srcObject=stream;ph.style.display='none';}
+ catch(e){ph.innerHTML='Live-Kamera ist in dieser Vorschau gesperrt.<br>Tippe auf den roten Knopf – am Handy öffnet sich deine Kamera-App, der Clip landet direkt im Kreis.';stream=null;}}
+function stopCam(){if(recorder){try{recorder.onstop=null;recorder.stop();}catch(e){}recorder=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}clearInterval(recIv);}
+let camPart=null;
+function toggleRec(part){
+ if(!stream){camPart=part;document.getElementById('fileCam').click();return;}
+ const rb=document.getElementById('rb');
+ if(!recorder){chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.start();rb.classList.add('on');recT=0;clearInterval(recIv);recIv=setInterval(()=>{recT++;document.getElementById('rtime').textContent='● '+Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0');},1000);}
+ else{recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));recorder=null;clearInterval(recIv);rb.classList.remove('on');saved(part,{name:'Aufnahme',dur:Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0'),url});};recorder.stop();}}
+document.getElementById('fileCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!camPart)return;const part=camPart;camPart=null;saved(part,{name:f.name||'Kamera-Aufnahme',dur:'fertig',url:URL.createObjectURL(f)});};
+
+// ---------- Schritt 4: Einstellungen
+R.new4=()=>{const pl=S.draft.plan,n=countOf(pl);return `<div class="scr">${hd('Einstellungen','Schritt 4 von 4','new3')}<div class="body">
+ <div class="card row">${gauge(pl,false)}<div style="flex:1"><b style="font-size:17px">${n} Videos</b><div class="muted small" style="margin-top:2px">aus ${pl.h} Hooks × ${pl.m} Hauptteilen × ${pl.c} CTAs (${maxOf(pl)} möglich)</div><div class="small g" style="margin-top:6px;cursor:pointer;font-weight:700" onclick="go('new2')">Anzahl ändern</div></div></div>
+ <div class="card"><b>Untertitel</b><div class="tabsel" style="margin-top:10px"><div class="on" onclick="sel(this)">Gelb</div><div onclick="sel(this)">Grün</div><div onclick="sel(this)">Klassisch</div><div onclick="sel(this)">Box</div></div></div>
+ <div class="card"><b>Look</b><div class="tabsel" style="margin-top:10px"><div class="on" onclick="sel(this)">Original</div><div onclick="sel(this)">Leicht kräftiger</div></div><div class="muted small" style="margin-top:8px">„Original“ lässt deine Farben so, wie du aufgenommen hast.</div></div>
+ <div class="card"><div class="row"><b style="flex:1">Hintergrundmusik</b><label style="display:flex;align-items:center;gap:8px" class="muted small"><input type="checkbox" style="accent-color:#22C97A"> an</label></div><div class="muted small" style="margin-top:6px">Standard: aus. Eigene Musik kannst du später im Editor wählen.</div></div>
+ <div class="card"><div class="row"><b style="flex:1">Produktbilder einblenden</b><input type="checkbox" checked style="accent-color:#22C97A"></div><div class="muted small" style="margin-top:6px">${pl.i} Bild(er) – werden abwechselnd verteilt.</div></div>
+ <button class="btn" onclick="startRender()">${n} Videos erstellen · ${n} Credits</button></div></div>`;};
+function sel(el){[...el.parentElement.children].forEach(x=>x.classList.remove('on'));el.classList.add('on');}
+function startRender(){const p=PRODUCTS[S.draft.product]||PRODUCTS.getgumz;const pl=S.draft.plan,n=countOf(pl);let pr=S.projects.find(x=>x.id===S.draft.id);
+ if(!pr){pr={id:S.draft.id,name:p.name,brand:p.brand,status:'render',videos:0,img:'',date:'Jetzt'};S.projects.unshift(pr);}pr.status='render';pr.plan={...pl};pr.target=n;S.credits=Math.max(0,S.credits-n);go('processing-'+pr.id);}
+
+R.processing=(id)=>`<div class="scr">${hd('Videos werden erstellt','Du kannst die App schließen – wir melden uns.','projects')}<div class="body">
+ <div style="text-align:center;margin:20px 0 26px"><div style="display:inline-block;padding:20px;border-radius:34px;box-shadow:0 0 0 3px #22C97A,0 0 70px rgba(34,201,122,.35)">${LOGO(90)}</div><div style="font-size:20px;font-weight:700;margin-top:16px">Mix-Engine läuft</div><div class="muted small" id="pct" style="margin-top:4px">0 %</div></div>
+ ${['Videos hochladen','Sprache erkennen','Takes & Versprecher finden','Pausen rausschneiden','Kombinieren: Hooks × Hauptteile × CTAs','Untertitel & Produktbilder','Videos rendern'].map((t,i)=>`<div class="row st" data-i="${i}" style="padding:10px 4px;opacity:.35"><div class="ic" style="width:26px;height:26px;border-radius:13px;border:2px solid #3A3A40;display:flex;align-items:center;justify-content:center;font-size:13px"></div><div style="flex:1">${t}</div></div>`).join('')}
+ <div class="prog" style="margin-top:16px"><i id="bar" style="width:0%"></i></div></div></div>`;
+let procIv=null;
+function runProcessing(id){let k=0;const st=[...document.querySelectorAll('.st')];clearInterval(procIv);
+ procIv=setInterval(()=>{k++;const n=Math.min(st.length,Math.floor(k/6));st.forEach((e,i)=>{e.style.opacity=i<=n?1:.35;const ic=e.querySelector('.ic');if(i<n){ic.textContent='✓';ic.style.background='#22C97A';ic.style.borderColor='#22C97A';ic.style.color='#04140B';}else if(i===n){ic.textContent='';ic.style.borderColor='#22C97A';}});
+  const p=Math.min(100,Math.round(k/(st.length*6)*100));const pc=document.getElementById('pct');if(!pc){clearInterval(procIv);return;}pc.textContent=p+' %';document.getElementById('bar').style.width=p+'%';
+  if(p>=100){clearInterval(procIv);const pr=S.projects.find(x=>x.id===id);pr.status='fertig';pr.videos=pr.target||6;pr.img='v/gg2.jpg';setTimeout(()=>go('results-'+id),500);}},120);}
+
+const VIDS=[1,2,3,4,5,6].map(i=>({src:'v/gg'+i+'.mp4',img:'v/gg'+i+'.jpg',name:'#'+String(i).padStart(3,'0')}));
+R.results=(id)=>{const pr=S.projects.find(x=>x.id===id)||S.projects[0];return `<div class="scr">${hd(pr.name,pr.videos+' Videos fertig · Demo-Ergebnis GetGumz','projects')}<div class="body">
+ <div class="tabsel"><div class="on" onclick="sel(this)">Alle</div><div onclick="sel(this)">Geplant</div><div onclick="sel(this)">Gepostet</div></div>
+ <div class="grid" style="margin-top:14px">${[...Array(pr.videos||6)].map((_,i)=>{const v=VIDS[i%6];return `<div class="v" style="background-image:url(${v.img})" onclick="go('video-${i}')"><span>#${String(i+1).padStart(3,'0')}</span></div>`;}).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="btn" style="flex:1" onclick="go('planner')">📅 In den Planer</button><button class="btn sec" style="flex:1" onclick="toast('Alle ${pr.videos} Videos werden gespeichert')">⇩ Alle speichern</button></div></div>${nav('projects')}</div>`;};
+R.video=(i)=>{i=+i;const v={...VIDS[i%6],name:'#'+String(i+1).padStart(3,'0')};return `<div class="scr">${hd('Video '+v.name,'H'+(i%4+1)+' · M'+(i%3+1)+' · C'+((i+1)%3+1),'hist')}<div class="body" style="padding-bottom:30px">
+ <video class="plan" src="${v.src}" poster="${v.img}" controls playsinline style="max-height:520px;display:block;margin:0 auto;width:auto"></video>
+ <div class="row" style="margin-top:14px"><button class="btn sec" style="flex:1" onclick="location.href='editor/index.html?app=1'">✂ Bearbeiten</button><button class="btn" style="flex:1" onclick="share(${i})">↗ Teilen</button></div>
+ <button class="btn sec" style="margin-top:10px" onclick="toast('Video in Galerie gespeichert')">⇩ In Galerie speichern</button></div></div>`;};
+
+// planner + share
+const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
+R.planner=()=>`<div class="scr">${hd('Posting-Planer','Welches Video an welchem Tag','',cr())}<div class="body">
+ <div class="card"><div class="row"><b style="flex:1">Videos pro Tag</b><b class="g">2</b></div><div class="muted small" style="margin-top:6px">Der Planer plant – posten machst du selbst: „Teilen“ → TikTok, die Beschreibung ist schon fertig.</div></div>
+ <div style="display:flex;gap:6px;margin:6px 0 14px">${DAYS.map((d,i)=>`<div class="day ${i===2?'on':''}"><div class="tt" style="${i===2?'color:#22C97A':''}">${i===2?'Heute':d}</div><div class="th" style="background-image:url(${VIDS[i%6].img})"></div></div>`).join('')}</div>
+ <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin-bottom:10px">HEUTE</div>
+ ${[[2,'12:00'],[3,'18:00']].map(([i,t])=>`<div class="card row"><div style="width:58px;height:100px;border-radius:12px;background:url(${VIDS[i].img}) center/cover;flex-shrink:0"></div><div style="flex:1"><div class="muted small">${t} Uhr</div><b style="font-size:16px">Video ${VIDS[i].name}</b><div class="muted small">GetGumz</div></div><button class="btn sm" onclick="share(${i})">Teilen ↗</button></div>`).join('')}
+ <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin:16px 0 10px">MORGEN</div>
+ <div class="card row" style="opacity:.6"><div style="width:58px;height:100px;border-radius:12px;background:url(${VIDS[4].img}) center/cover"></div><div style="flex:1"><div class="muted small">12:00 Uhr</div><b>Video ${VIDS[4].name}</b></div><span class="badge" style="background:#2A2A2F">geplant</span></div></div>${nav('planner')}</div>`;
+function share(i){sheet(`<b style="font-size:18px">Teilen</b><div class="muted small">Video ${VIDS[i].name} · Beschreibung & Hashtags sind fertig</div>
+ <div class="apps"><div onclick="closeSheet();go('tiktok-${i}')"><i style="background:#000">♪</i>TikTok</div><div onclick="toast('Instagram geöffnet')"><i style="background:#D6249F">◎</i>Instagram</div><div onclick="toast('YouTube geöffnet')"><i style="background:#E5484D">▶</i>YouTube</div><div onclick="toast('Gespeichert')"><i style="background:#2A2A2F">⇩</i>Speichern</div></div>`);}
+R.tiktok=(i)=>{i=+i;const p=PRODUCTS.getgumz;const cap='Ballaststoffe – aber als Fruchtgummi? 🍏 6 Gummis = 10 g Ballaststoffe. Link unten links im Warenkorb! ';
+ return `<div class="scr">${hd('Auf TikTok posten','Beschreibung automatisch erstellt ✨','hist')}<div class="body" style="padding-bottom:30px">
+ <div class="row" style="align-items:flex-start"><div style="width:110px;height:196px;border-radius:14px;background:url(${VIDS[i].img}) center/cover;flex-shrink:0"></div>
+  <div class="card" style="flex:1;margin:0"><div class="muted small" style="font-weight:700">Beschreibung</div><div style="margin-top:8px;line-height:1.45;font-size:14px">${cap}<span class="g">${p.tags}</span></div></div></div>
+ <div class="card" style="margin-top:12px"><b>So geht's</b><div class="muted small" style="margin-top:8px;line-height:1.7">1. Beschreibung kopieren<br>2. Video speichern<br>3. TikTok öffnen → Hochladen → Beschreibung einfügen → Produkt verlinken</div></div>
+ <button class="btn" onclick="copyCap()">📋 Beschreibung kopieren</button>
+ <button class="btn sec" style="margin-top:10px" onclick="toast('Video in Galerie gespeichert')">⇩ Video speichern</button>
+ <a class="btn" href="https://www.tiktok.com/upload" target="_blank" style="margin-top:10px;background:#FE2C55;color:#fff;text-decoration:none">TikTok öffnen</a>
+ <p class="muted small" style="text-align:center;margin-top:12px">Du lädst selbst hoch – in deinem eigenen TikTok-Konto.</p></div></div>`;};
+function copyCap(){const t='Ballaststoffe – aber als Fruchtgummi? 🍏 6 Gummis = 10 g Ballaststoffe. Link unten links im Warenkorb! '+PRODUCTS.getgumz.tags;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Beschreibung kopiert ✓')).catch(()=>toast('Kopiert ✓'));}
+
+// recommended
+R.recommended=()=>`<div class="scr">${hd('Empfohlen','Produkte mit Provision – Skript inklusive','',cr())}<div class="body">
+ <div class="tabsel" style="margin-bottom:14px"><div class="on" onclick="sel(this)">Alle</div><div onclick="sel(this)">Food</div><div onclick="sel(this)">Beauty</div><div onclick="sel(this)">Haushalt</div></div>
+ ${Object.entries(PRODUCTS).map(([k,p])=>`<div class="prod" style="background:${p.bg}" onclick="go('product-${k}')">${p.logo?`<img src="${p.logo}" style="height:34px">`:`<div style="font-size:30px;font-weight:700">${p.brand}</div>`}
+   <div style="font-size:13px;margin-top:14px;opacity:.85">pro Verkauf</div><div style="font-size:38px;font-weight:700;letter-spacing:-1px">${p.earn}</div><div class="small" style="opacity:.85">${p.pct}</div>
+   <img class="pk" src="${p.pack}" style="${k==='miralina'?'height:120px;bottom:14px;border-radius:14px':''}">
+   <div style="position:absolute;left:18px;bottom:14px;display:none"></div><div class="chip" style="position:absolute;right:16px;top:16px;background:#fff;color:#0C0C0E;border:0">Ansehen</div></div>`).join('')}</div>${nav('recommended')}</div>`;
+R.product=(k)=>{const p=PRODUCTS[k];return `<div class="scr"><div style="background:${p.bg};padding:52px 18px 18px;position:relative;min-height:250px"><div class="bk" onclick="go('recommended')" style="background:rgba(0,0,0,.3)">‹</div>
+ <img src="${p.pack}" style="position:absolute;right:16px;top:44px;height:190px;${k==='miralina'?'border-radius:16px;height:160px':''}">${p.logo?`<img src="${p.logo}" style="height:40px;margin-top:40px">`:`<div style="font-size:34px;font-weight:700;margin-top:40px">${p.brand}</div>`}<div style="margin-top:10px;font-weight:700">${p.name}</div></div>
+ <div class="body" style="padding-top:16px">
+ <div class="card" style="border-color:rgba(34,201,122,.4)"><div class="muted small">Du verdienst pro Verkauf</div><div style="font-size:36px;font-weight:700" class="g">${p.earn}</div><div class="muted small">von ${p.price} · ${p.pct}</div></div>
+ <div class="card"><b>✨ Fertiges Skript</b><div class="muted small" style="margin:4px 0 10px">Nur Aussagen, die die Marke freigegeben hat</div>
+  ${PARTS.map(([pk,l,c])=>`<div class="small" style="font-weight:700;color:${c};margin-top:8px">${l}</div>${(p.script[pk]||[]).map(t=>`<div style="margin-top:4px;font-size:14px">„${t}“</div>`).join('')}`).join('')}</div>
+ <button class="btn" onclick="S.draft=freshDraft('${k}');go('new2')">🎬 Video erstellen</button></div></div>`;};
+
+// credits + profile
+R.credits=()=>`<div class="scr">${hd('Credits','1 Credit = 1 fertiges Video','hist')}<div class="body">
+ <div class="card"><div class="muted small">Guthaben</div><div style="font-size:44px;font-weight:700">⚡ ${S.credits}</div><div class="muted small">Tarif: ${S.plan} · +20 Gratis-Credits am 1. des Monats</div></div>
+ ${[['Gratis','0 €','20 Credits / Monat · 2 Layouts'],['Creator','24,99 €','500 Credits / Monat · alle Layouts & Skripte'],['Pro','79,99 €','2.000 Credits / Monat · alles + Marken-Deals zuerst']].map(([n,pr,d])=>`<div class="card" style="${n==='Creator'?'border-color:#22C97A':''}"><div class="row"><b style="flex:1;font-size:17px">${n}${n==='Creator'?' <span class="badge" style="background:#22C97A;color:#04140B;margin-left:6px">Beliebt</span>':''}</b><b>${pr}</b></div><div class="muted small" style="margin-top:6px">${d}</div>${n!=='Gratis'?`<button class="btn sm" style="margin-top:12px;width:100%" onclick="S.plan='${n}';S.credits+=${n==='Creator'?500:2000};toast('${n} aktiviert ✓');render()">${n==='Creator'?'7 Tage gratis testen':'Wählen'}</button>`:''}</div>`).join('')}
+ <div class="row"><div class="card" style="flex:1;cursor:pointer" onclick="S.credits+=100;toast('+100 Credits');render()"><b>100 Credits</b><div class="muted small">9,99 €</div></div><div class="card" style="flex:1;cursor:pointer" onclick="S.credits+=500;toast('+500 Credits');render()"><b>500 Credits</b><div class="muted small">29,99 €</div></div></div></div></div>`;
+R.profile=()=>`<div class="scr">${hd('Profil','','',cr())}<div class="body">
+ <div class="card row"><div style="width:58px;height:58px;border-radius:29px;background:#22C97A;color:#04140B;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">F</div><div style="flex:1"><b style="font-size:17px">${S.user?S.user.name:'Gast'}</b><div class="muted small">Tarif: ${S.plan} · ⚡ ${S.credits}</div></div></div>
+ <div class="card" style="background:#22C97A;color:#04140B;cursor:pointer" onclick="go('invite')"><div style="font-size:30px;font-weight:700">+50 Credits</div><div style="font-weight:500">für dich und deinen Freund – jetzt einladen</div></div>
+ ${[['⚡','Credits & Tarif','credits'],['📅','Posting-Planer','planner'],['💬','Untertitel-Standard','','Gelb'],['🎵','Hintergrundmusik','','Aus'],['🔔','Benachrichtigungen','','An'],['🔗','TikTok-Konto','','verbinden'],['❓','Hilfe','']].map(([i,t,r,v])=>`<div class="card row" style="cursor:pointer;padding:14px 16px" onclick="${r?`go('${r}')`:`toast('${t}')`}"><span style="font-size:18px">${i}</span><div style="flex:1">${t}</div><span class="muted small">${v||''}</span><span class="muted">›</span></div>`).join('')}
+ <button class="btn sec" onclick="S.user=null;go('welcome')">Abmelden</button></div>${nav('profile')}</div>`;
+R.invite=()=>`<div class="scr">${hd('Freunde einladen','Ihr bekommt beide Credits','profile')}<div class="body">
+ <div class="card" style="background:#22C97A;color:#04140B"><div style="font-size:40px;font-weight:700">+50 Credits</div><div>für dich – und +50 für deinen Freund</div></div>
+ <div class="row"><input class="t" value="shopcut.app/r/farok" readonly style="flex:1"><button class="btn sm" onclick="toast('Link kopiert ✓')">Kopieren</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn sec sm" style="flex:1" onclick="toast('WhatsApp geöffnet')">WhatsApp</button><button class="btn sec sm" style="flex:1" onclick="toast('Instagram geöffnet')">Instagram</button></div>
+ <div class="row" style="margin-top:12px"><div class="card" style="flex:1"><div style="font-size:26px;font-weight:700">3</div><div class="muted small">Freunde dabei</div></div><div class="card" style="flex:1"><div style="font-size:26px;font-weight:700" class="g">150</div><div class="muted small">Credits verdient</div></div></div></div></div>`;
+
+// ---------------- router
+function render(){let h=(location.hash||'#welcome').slice(1);if(!S.user&&!['welcome','login'].includes(h))h='welcome';
+ const [r,...a]=h.split('-');let key=R[h]?h:r;if(!R[key]){key='projects';}
+ if(key!=='record')stopCam();
+ if((key.startsWith('new')||key==='record')&&!S.draft)S.draft=freshDraft('getgumz');
+ app.innerHTML=R[key](...(R[h]?[]:a));
+ if(key==='record'){line=0;startCam();const rb=document.getElementById('recbar');if(rb&&(S.recIdx>=need(a[0])||S.recDone))rb.style.display='none';} if(key==='processing')runProcessing(a[0]);}
+window.addEventListener('hashchange',render);
+if(location.hash&&location.hash!=='#welcome'&&location.hash!=='#login')S.user={name:'Farok'};
+render();
+</script>
+<script>
+// PWA: install on the phone's home screen and open offline
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

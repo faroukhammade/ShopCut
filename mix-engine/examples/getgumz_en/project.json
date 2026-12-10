@@ -1,0 +1,67 @@
+{
+  "name": "GetGumz_EN",
+  "language": "en",
+  "inputs": {
+    "hooks": [
+      "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1002.MOV"
+    ],
+    "mains": [
+      "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1003 2.MOV"
+    ],
+    "ctas": [
+      "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1004 2.MOV"
+    ]
+  },
+  "transcripts": {
+    "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1002.MOV": "transcript-ddc23073.json",
+    "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1003 2.MOV": "transcript-40044849.json",
+    "/mnt/user-data/uploads/ShopCut/RAW English/IMG_1004 2.MOV": "transcript-a2267167.json"
+  },
+  "word_fixes": {
+    "C T A s": "CTAs",
+    "C T A": "CTA",
+    "get gums": "GetGumz"
+  },
+  "product_image": "getgumz_pack.png",
+  "brand_color": "#DCE336",
+  "sticker": {
+    "top": "BLACK WEEK",
+    "big": "-22%"
+  },
+  "cta_label": "Tap the shopping cart",
+  "extra_cards": [
+    {
+      "path": "getgumz_ad_en.jpg",
+      "crop": [
+        0,
+        0,
+        750,
+        750
+      ]
+    },
+    {
+      "path": "getgumz_vit_en.jpg"
+    }
+  ],
+  "headlines": {
+    "hooks": [
+      "Need more fiber?",
+      "Not your normal gummies",
+      "Stop buying fiber powder"
+    ],
+    "mains": [
+      "6 gummies = 10 g fiber",
+      "12 vitamins & minerals",
+      "Fruity apple taste"
+    ],
+    "ctas": [
+      "Get yours now",
+      "Tap the shopping cart",
+      "Max discount below"
+    ]
+  },
+  "music": null,
+  "max_videos": 27,
+  "grade": false,
+  "picture_check": true
+}

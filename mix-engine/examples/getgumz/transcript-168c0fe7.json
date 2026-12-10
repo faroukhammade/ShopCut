@@ -1,0 +1,524 @@
+{
+  "duration": 85.05,
+  "task": "transcribe",
+  "text": "Drei Hooks Get Gams. So, Hook 1. Blackwick. Meine Fresse. 22 Prozent günstiger. Diese Gummibärchen sind gerade im Angebot, Freunde. Hook 2. Blackwick bei den Get Gams, Freunde. Gerade gibt es ganze 22 Prozent auf diese Gummibärchen. Hook 3. Ich glaube, so günstig waren diese Gummibärchen noch nie, Freunde. Noch mal ein vierter Hook, falls die anderen zu schlecht ist. Falls du Get Gams schon immer ausprobieren wolltest, jetzt ist Blackwick, Freunde, jetzt zuschlagen.",
+  "text_with_speakers": "<spk:0> Drei Hooks Get Gams. So, Hook 1. Blackwick. Meine Fresse. 22 Prozent günstiger. Diese Gummibärchen sind gerade im Angebot, Freunde. Hook 2. Blackwick bei den Get Gams, Freunde. Gerade gibt es ganze 22 Prozent auf diese Gummibärchen. Hook 3. Ich glaube, so günstig waren diese Gummibärchen noch nie, Freunde. Noch mal ein vierter Hook, falls die anderen zu schlecht ist. Falls du Get Gams schon immer ausprobieren wolltest, jetzt ist Blackwick, Freunde, jetzt zuschlagen.",
+  "words": [
+    {
+      "word": "Drei",
+      "start": 0.83,
+      "end": 1.279,
+      "speaker": "0"
+    },
+    {
+      "word": "Hooks",
+      "start": 1.279,
+      "end": 1.599,
+      "speaker": "0"
+    },
+    {
+      "word": "Get",
+      "start": 1.599,
+      "end": 1.839,
+      "speaker": "0"
+    },
+    {
+      "word": "Gams.",
+      "start": 1.839,
+      "end": 2.32,
+      "speaker": "0"
+    },
+    {
+      "word": "So,",
+      "start": 3.83,
+      "end": 4.28,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 5.03,
+      "end": 5.276,
+      "speaker": "0"
+    },
+    {
+      "word": "1.",
+      "start": 5.276,
+      "end": 5.72,
+      "speaker": "0"
+    },
+    {
+      "word": "Blackwick.",
+      "start": 13.16,
+      "end": 13.76,
+      "speaker": "0"
+    },
+    {
+      "word": "Meine",
+      "start": 15.05,
+      "end": 16.009,
+      "speaker": "0"
+    },
+    {
+      "word": "Fresse.",
+      "start": 16.148,
+      "end": 16.8,
+      "speaker": "0"
+    },
+    {
+      "word": "22",
+      "start": 24.1,
+      "end": 24.861,
+      "speaker": "0"
+    },
+    {
+      "word": "Prozent",
+      "start": 24.861,
+      "end": 25.181,
+      "speaker": "0"
+    },
+    {
+      "word": "günstiger.",
+      "start": 25.181,
+      "end": 25.87,
+      "speaker": "0"
+    },
+    {
+      "word": "Diese",
+      "start": 28.06,
+      "end": 28.378,
+      "speaker": "0"
+    },
+    {
+      "word": "Gummibärchen",
+      "start": 28.378,
+      "end": 28.858,
+      "speaker": "0"
+    },
+    {
+      "word": "sind",
+      "start": 28.858,
+      "end": 29.018,
+      "speaker": "0"
+    },
+    {
+      "word": "gerade",
+      "start": 29.018,
+      "end": 29.138,
+      "speaker": "0"
+    },
+    {
+      "word": "im",
+      "start": 29.138,
+      "end": 29.258,
+      "speaker": "0"
+    },
+    {
+      "word": "Angebot,",
+      "start": 29.258,
+      "end": 29.657,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde.",
+      "start": 29.657,
+      "end": 30.06,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 32.8,
+      "end": 33.095,
+      "speaker": "0"
+    },
+    {
+      "word": "2.",
+      "start": 33.095,
+      "end": 33.46,
+      "speaker": "0"
+    },
+    {
+      "word": "Blackwick",
+      "start": 53.97,
+      "end": 54.518,
+      "speaker": "0"
+    },
+    {
+      "word": "bei",
+      "start": 54.518,
+      "end": 54.598,
+      "speaker": "0"
+    },
+    {
+      "word": "den",
+      "start": 54.598,
+      "end": 54.758,
+      "speaker": "0"
+    },
+    {
+      "word": "Get",
+      "start": 54.758,
+      "end": 54.998,
+      "speaker": "0"
+    },
+    {
+      "word": "Gams,",
+      "start": 54.998,
+      "end": 55.238,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde.",
+      "start": 55.238,
+      "end": 55.74,
+      "speaker": "0"
+    },
+    {
+      "word": "Gerade",
+      "start": 57.52,
+      "end": 57.876,
+      "speaker": "0"
+    },
+    {
+      "word": "gibt",
+      "start": 57.876,
+      "end": 58.035,
+      "speaker": "0"
+    },
+    {
+      "word": "es",
+      "start": 58.035,
+      "end": 58.115,
+      "speaker": "0"
+    },
+    {
+      "word": "ganze",
+      "start": 58.115,
+      "end": 58.435,
+      "speaker": "0"
+    },
+    {
+      "word": "22",
+      "start": 58.435,
+      "end": 59.155,
+      "speaker": "0"
+    },
+    {
+      "word": "Prozent",
+      "start": 59.155,
+      "end": 59.474,
+      "speaker": "0"
+    },
+    {
+      "word": "auf",
+      "start": 59.474,
+      "end": 59.634,
+      "speaker": "0"
+    },
+    {
+      "word": "diese",
+      "start": 59.634,
+      "end": 59.794,
+      "speaker": "0"
+    },
+    {
+      "word": "Gummibärchen.",
+      "start": 59.794,
+      "end": 60.5,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 63.871,
+      "end": 63.89,
+      "speaker": "0"
+    },
+    {
+      "word": "3.",
+      "start": 63.89,
+      "end": 64.53,
+      "speaker": "0"
+    },
+    {
+      "word": "Ich",
+      "start": 65.71,
+      "end": 65.79,
+      "speaker": "0"
+    },
+    {
+      "word": "glaube,",
+      "start": 65.79,
+      "end": 66.189,
+      "speaker": "0"
+    },
+    {
+      "word": "so",
+      "start": 66.189,
+      "end": 66.349,
+      "speaker": "0"
+    },
+    {
+      "word": "günstig",
+      "start": 66.349,
+      "end": 66.669,
+      "speaker": "0"
+    },
+    {
+      "word": "waren",
+      "start": 66.669,
+      "end": 66.909,
+      "speaker": "0"
+    },
+    {
+      "word": "diese",
+      "start": 66.909,
+      "end": 67.068,
+      "speaker": "0"
+    },
+    {
+      "word": "Gummibärchen",
+      "start": 67.068,
+      "end": 67.468,
+      "speaker": "0"
+    },
+    {
+      "word": "noch",
+      "start": 67.468,
+      "end": 67.628,
+      "speaker": "0"
+    },
+    {
+      "word": "nie,",
+      "start": 67.628,
+      "end": 67.868,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde.",
+      "start": 67.868,
+      "end": 68.29,
+      "speaker": "0"
+    },
+    {
+      "word": "Noch",
+      "start": 75.542,
+      "end": 75.59,
+      "speaker": "0"
+    },
+    {
+      "word": "mal",
+      "start": 75.59,
+      "end": 76.102,
+      "speaker": "0"
+    },
+    {
+      "word": "ein",
+      "start": 76.102,
+      "end": 76.261,
+      "speaker": "0"
+    },
+    {
+      "word": "vierter",
+      "start": 76.261,
+      "end": 76.661,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook,",
+      "start": 76.661,
+      "end": 77.061,
+      "speaker": "0"
+    },
+    {
+      "word": "falls",
+      "start": 77.061,
+      "end": 77.381,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 77.381,
+      "end": 77.54,
+      "speaker": "0"
+    },
+    {
+      "word": "anderen",
+      "start": 77.54,
+      "end": 77.86,
+      "speaker": "0"
+    },
+    {
+      "word": "zu",
+      "start": 77.86,
+      "end": 77.94,
+      "speaker": "0"
+    },
+    {
+      "word": "schlecht",
+      "start": 77.94,
+      "end": 78.34,
+      "speaker": "0"
+    },
+    {
+      "word": "ist.",
+      "start": 78.34,
+      "end": 78.62,
+      "speaker": "0"
+    },
+    {
+      "word": "Falls",
+      "start": 80.56,
+      "end": 80.898,
+      "speaker": "0"
+    },
+    {
+      "word": "du",
+      "start": 80.898,
+      "end": 80.978,
+      "speaker": "0"
+    },
+    {
+      "word": "Get",
+      "start": 80.978,
+      "end": 81.138,
+      "speaker": "0"
+    },
+    {
+      "word": "Gams",
+      "start": 81.138,
+      "end": 81.378,
+      "speaker": "0"
+    },
+    {
+      "word": "schon",
+      "start": 81.378,
+      "end": 81.457,
+      "speaker": "0"
+    },
+    {
+      "word": "immer",
+      "start": 81.457,
+      "end": 81.697,
+      "speaker": "0"
+    },
+    {
+      "word": "ausprobieren",
+      "start": 81.697,
+      "end": 82.017,
+      "speaker": "0"
+    },
+    {
+      "word": "wolltest,",
+      "start": 82.017,
+      "end": 82.417,
+      "speaker": "0"
+    },
+    {
+      "word": "jetzt",
+      "start": 82.417,
+      "end": 82.617,
+      "speaker": "0"
+    },
+    {
+      "word": "ist",
+      "start": 82.617,
+      "end": 82.736,
+      "speaker": "0"
+    },
+    {
+      "word": "Blackwick,",
+      "start": 82.736,
+      "end": 83.136,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde,",
+      "start": 83.136,
+      "end": 83.456,
+      "speaker": "0"
+    },
+    {
+      "word": "jetzt",
+      "start": 83.456,
+      "end": 83.616,
+      "speaker": "0"
+    },
+    {
+      "word": "zuschlagen.",
+      "start": 83.616,
+      "end": 84.19,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 0.83,
+      "end": 2.32
+    },
+    {
+      "speaker": 0,
+      "start": 3.83,
+      "end": 4.28
+    },
+    {
+      "speaker": 0,
+      "start": 5.03,
+      "end": 5.72
+    },
+    {
+      "speaker": 0,
+      "start": 13.16,
+      "end": 13.76
+    },
+    {
+      "speaker": 0,
+      "start": 15.05,
+      "end": 16.8
+    },
+    {
+      "speaker": 0,
+      "start": 24.1,
+      "end": 25.87
+    },
+    {
+      "speaker": 0,
+      "start": 28.06,
+      "end": 30.06
+    },
+    {
+      "speaker": 0,
+      "start": 32.8,
+      "end": 33.46
+    },
+    {
+      "speaker": 0,
+      "start": 53.97,
+      "end": 55.74
+    },
+    {
+      "speaker": 0,
+      "start": 57.52,
+      "end": 60.5
+    },
+    {
+      "speaker": 0,
+      "start": 63.89,
+      "end": 64.53
+    },
+    {
+      "speaker": 0,
+      "start": 65.79,
+      "end": 68.29
+    },
+    {
+      "speaker": 0,
+      "start": 75.59,
+      "end": 78.62
+    },
+    {
+      "speaker": 0,
+      "start": 80.56,
+      "end": 84.19
+    }
+  ]
+}

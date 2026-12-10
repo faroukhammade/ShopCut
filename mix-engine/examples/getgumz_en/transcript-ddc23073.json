@@ -1,0 +1,370 @@
+{
+  "duration": 40.81,
+  "task": "transcribe",
+  "text": "Three hooks, get gums. Then you move over, try these gummies. Hook one. You need more fiber, then try these gummies. Hook two. These are not normal gummies. These are not normal gummies. Hook three. Stop buying fiber powder. Try this. Okay, I'll just put this. Should we just stop?",
+  "text_with_speakers": "<spk:0> Three hooks, get gums. Then you move over, try these gummies. Hook one. You need more fiber, then try these gummies. Hook two. These are not normal gummies. These are not normal gummies. Hook three. Stop buying fiber powder. Try this. Okay, I'll just put this. Should we just stop?",
+  "words": [
+    {
+      "word": "Three",
+      "start": 0.67,
+      "end": 1.04,
+      "speaker": "0"
+    },
+    {
+      "word": "hooks,",
+      "start": 1.04,
+      "end": 1.84,
+      "speaker": "0"
+    },
+    {
+      "word": "get",
+      "start": 1.84,
+      "end": 2.16,
+      "speaker": "0"
+    },
+    {
+      "word": "gums.",
+      "start": 2.16,
+      "end": 2.67,
+      "speaker": "0"
+    },
+    {
+      "word": "Then",
+      "start": 5.73,
+      "end": 6.001,
+      "speaker": "0"
+    },
+    {
+      "word": "you",
+      "start": 6.001,
+      "end": 6.161,
+      "speaker": "0"
+    },
+    {
+      "word": "move",
+      "start": 6.161,
+      "end": 6.401,
+      "speaker": "0"
+    },
+    {
+      "word": "over,",
+      "start": 6.401,
+      "end": 6.642,
+      "speaker": "0"
+    },
+    {
+      "word": "try",
+      "start": 6.642,
+      "end": 6.962,
+      "speaker": "0"
+    },
+    {
+      "word": "these",
+      "start": 6.962,
+      "end": 7.202,
+      "speaker": "0"
+    },
+    {
+      "word": "gummies.",
+      "start": 7.202,
+      "end": 7.63,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 8.402,
+      "end": 8.41,
+      "speaker": "0"
+    },
+    {
+      "word": "one.",
+      "start": 8.41,
+      "end": 9,
+      "speaker": "0"
+    },
+    {
+      "word": "You",
+      "start": 14.64,
+      "end": 14.883,
+      "speaker": "0"
+    },
+    {
+      "word": "need",
+      "start": 14.883,
+      "end": 15.043,
+      "speaker": "0"
+    },
+    {
+      "word": "more",
+      "start": 15.043,
+      "end": 15.284,
+      "speaker": "0"
+    },
+    {
+      "word": "fiber,",
+      "start": 15.284,
+      "end": 15.844,
+      "speaker": "0"
+    },
+    {
+      "word": "then",
+      "start": 15.844,
+      "end": 16.084,
+      "speaker": "0"
+    },
+    {
+      "word": "try",
+      "start": 16.084,
+      "end": 16.324,
+      "speaker": "0"
+    },
+    {
+      "word": "these",
+      "start": 16.324,
+      "end": 16.564,
+      "speaker": "0"
+    },
+    {
+      "word": "gummies.",
+      "start": 16.564,
+      "end": 17.01,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 18.62,
+      "end": 18.884,
+      "speaker": "0"
+    },
+    {
+      "word": "two.",
+      "start": 18.884,
+      "end": 19.19,
+      "speaker": "0"
+    },
+    {
+      "word": "These",
+      "start": 21.56,
+      "end": 21.925,
+      "speaker": "0"
+    },
+    {
+      "word": "are",
+      "start": 21.925,
+      "end": 22.085,
+      "speaker": "0"
+    },
+    {
+      "word": "not",
+      "start": 22.085,
+      "end": 22.245,
+      "speaker": "0"
+    },
+    {
+      "word": "normal",
+      "start": 22.245,
+      "end": 22.645,
+      "speaker": "0"
+    },
+    {
+      "word": "gummies.",
+      "start": 22.645,
+      "end": 23.1,
+      "speaker": "0"
+    },
+    {
+      "word": "These",
+      "start": 26.49,
+      "end": 26.806,
+      "speaker": "0"
+    },
+    {
+      "word": "are",
+      "start": 26.806,
+      "end": 26.966,
+      "speaker": "0"
+    },
+    {
+      "word": "not",
+      "start": 26.966,
+      "end": 27.206,
+      "speaker": "0"
+    },
+    {
+      "word": "normal",
+      "start": 27.206,
+      "end": 27.526,
+      "speaker": "0"
+    },
+    {
+      "word": "gummies.",
+      "start": 27.526,
+      "end": 28.02,
+      "speaker": "0"
+    },
+    {
+      "word": "Hook",
+      "start": 29.27,
+      "end": 29.527,
+      "speaker": "0"
+    },
+    {
+      "word": "three.",
+      "start": 29.527,
+      "end": 29.87,
+      "speaker": "0"
+    },
+    {
+      "word": "Stop",
+      "start": 32.33,
+      "end": 32.808,
+      "speaker": "0"
+    },
+    {
+      "word": "buying",
+      "start": 32.808,
+      "end": 33.048,
+      "speaker": "0"
+    },
+    {
+      "word": "fiber",
+      "start": 33.048,
+      "end": 33.448,
+      "speaker": "0"
+    },
+    {
+      "word": "powder.",
+      "start": 33.448,
+      "end": 33.87,
+      "speaker": "0"
+    },
+    {
+      "word": "Try",
+      "start": 34.76,
+      "end": 35.128,
+      "speaker": "0"
+    },
+    {
+      "word": "this.",
+      "start": 35.128,
+      "end": 35.52,
+      "speaker": "0"
+    },
+    {
+      "word": "Okay,",
+      "start": 37.689,
+      "end": 37.78,
+      "speaker": "0"
+    },
+    {
+      "word": "I'll",
+      "start": 37.78,
+      "end": 38.169,
+      "speaker": "0"
+    },
+    {
+      "word": "just",
+      "start": 38.169,
+      "end": 38.249,
+      "speaker": "0"
+    },
+    {
+      "word": "put",
+      "start": 38.249,
+      "end": 38.489,
+      "speaker": "0"
+    },
+    {
+      "word": "this.",
+      "start": 38.489,
+      "end": 38.7,
+      "speaker": "0"
+    },
+    {
+      "word": "Should",
+      "start": 40.13,
+      "end": 40.329,
+      "speaker": "0"
+    },
+    {
+      "word": "we",
+      "start": 40.329,
+      "end": 40.409,
+      "speaker": "0"
+    },
+    {
+      "word": "just",
+      "start": 40.409,
+      "end": 40.489,
+      "speaker": "0"
+    },
+    {
+      "word": "stop?",
+      "start": 40.489,
+      "end": 40.8,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 0.67,
+      "end": 2.67
+    },
+    {
+      "speaker": 0,
+      "start": 5.73,
+      "end": 7.63
+    },
+    {
+      "speaker": 0,
+      "start": 8.41,
+      "end": 9
+    },
+    {
+      "speaker": 0,
+      "start": 14.64,
+      "end": 17.01
+    },
+    {
+      "speaker": 0,
+      "start": 18.62,
+      "end": 19.19
+    },
+    {
+      "speaker": 0,
+      "start": 21.56,
+      "end": 23.1
+    },
+    {
+      "speaker": 0,
+      "start": 26.49,
+      "end": 28.02
+    },
+    {
+      "speaker": 0,
+      "start": 29.27,
+      "end": 29.87
+    },
+    {
+      "speaker": 0,
+      "start": 32.33,
+      "end": 33.87
+    },
+    {
+      "speaker": 0,
+      "start": 34.76,
+      "end": 35.52
+    },
+    {
+      "speaker": 0,
+      "start": 37.78,
+      "end": 38.7
+    },
+    {
+      "speaker": 0,
+      "start": 40.13,
+      "end": 40.8
+    }
+  ]
+}

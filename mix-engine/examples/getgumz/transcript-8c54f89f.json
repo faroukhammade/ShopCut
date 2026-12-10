@@ -1,0 +1,257 @@
+{
+  "duration": 23.38,
+  "task": "transcribe",
+  "text": "Mein Part 2. Sie schmecken nach Apfel, Freunde, und liefern die 10 Gramm Ballaststoffe pro Tag. Mein Part 3. Drei morgens, drei abends mit. Drei morgens und drei abends mit vielen Vitaminen, Mineralstoffen und das Wichtigste Ballaststoffe.",
+  "text_with_speakers": "<spk:0> Mein Part 2. Sie schmecken nach Apfel, Freunde, und liefern die 10 Gramm Ballaststoffe pro Tag. Mein Part 3. Drei morgens, drei abends mit. Drei morgens und drei abends mit vielen Vitaminen, Mineralstoffen und das Wichtigste Ballaststoffe.",
+  "words": [
+    {
+      "word": "Mein",
+      "start": 1.16,
+      "end": 1.436,
+      "speaker": "0"
+    },
+    {
+      "word": "Part",
+      "start": 1.436,
+      "end": 1.676,
+      "speaker": "0"
+    },
+    {
+      "word": "2.",
+      "start": 1.676,
+      "end": 2.12,
+      "speaker": "0"
+    },
+    {
+      "word": "Sie",
+      "start": 6.144,
+      "end": 6.18,
+      "speaker": "0"
+    },
+    {
+      "word": "schmecken",
+      "start": 6.18,
+      "end": 6.703,
+      "speaker": "0"
+    },
+    {
+      "word": "nach",
+      "start": 6.703,
+      "end": 6.862,
+      "speaker": "0"
+    },
+    {
+      "word": "Apfel,",
+      "start": 6.862,
+      "end": 7.102,
+      "speaker": "0"
+    },
+    {
+      "word": "Freunde,",
+      "start": 7.102,
+      "end": 7.501,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 7.501,
+      "end": 7.66,
+      "speaker": "0"
+    },
+    {
+      "word": "liefern",
+      "start": 7.66,
+      "end": 7.9,
+      "speaker": "0"
+    },
+    {
+      "word": "die",
+      "start": 7.9,
+      "end": 8.139,
+      "speaker": "0"
+    },
+    {
+      "word": "10",
+      "start": 8.139,
+      "end": 8.299,
+      "speaker": "0"
+    },
+    {
+      "word": "Gramm",
+      "start": 8.299,
+      "end": 8.538,
+      "speaker": "0"
+    },
+    {
+      "word": "Ballaststoffe",
+      "start": 8.538,
+      "end": 9.097,
+      "speaker": "0"
+    },
+    {
+      "word": "pro",
+      "start": 9.097,
+      "end": 9.336,
+      "speaker": "0"
+    },
+    {
+      "word": "Tag.",
+      "start": 9.336,
+      "end": 9.67,
+      "speaker": "0"
+    },
+    {
+      "word": "Mein",
+      "start": 10.91,
+      "end": 11.092,
+      "speaker": "0"
+    },
+    {
+      "word": "Part",
+      "start": 11.092,
+      "end": 11.331,
+      "speaker": "0"
+    },
+    {
+      "word": "3.",
+      "start": 11.331,
+      "end": 11.87,
+      "speaker": "0"
+    },
+    {
+      "word": "Drei",
+      "start": 12.07,
+      "end": 12.448,
+      "speaker": "0"
+    },
+    {
+      "word": "morgens,",
+      "start": 12.448,
+      "end": 12.847,
+      "speaker": "0"
+    },
+    {
+      "word": "drei",
+      "start": 12.847,
+      "end": 13.166,
+      "speaker": "0"
+    },
+    {
+      "word": "abends",
+      "start": 13.166,
+      "end": 13.645,
+      "speaker": "0"
+    },
+    {
+      "word": "mit.",
+      "start": 13.645,
+      "end": 13.94,
+      "speaker": "0"
+    },
+    {
+      "word": "Drei",
+      "start": 17.076,
+      "end": 17.11,
+      "speaker": "0"
+    },
+    {
+      "word": "morgens",
+      "start": 17.11,
+      "end": 17.794,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 17.794,
+      "end": 17.874,
+      "speaker": "0"
+    },
+    {
+      "word": "drei",
+      "start": 17.874,
+      "end": 18.193,
+      "speaker": "0"
+    },
+    {
+      "word": "abends",
+      "start": 18.193,
+      "end": 18.512,
+      "speaker": "0"
+    },
+    {
+      "word": "mit",
+      "start": 18.512,
+      "end": 18.672,
+      "speaker": "0"
+    },
+    {
+      "word": "vielen",
+      "start": 18.672,
+      "end": 18.911,
+      "speaker": "0"
+    },
+    {
+      "word": "Vitaminen,",
+      "start": 18.911,
+      "end": 19.47,
+      "speaker": "0"
+    },
+    {
+      "word": "Mineralstoffen",
+      "start": 19.47,
+      "end": 20.348,
+      "speaker": "0"
+    },
+    {
+      "word": "und",
+      "start": 20.348,
+      "end": 20.507,
+      "speaker": "0"
+    },
+    {
+      "word": "das",
+      "start": 20.507,
+      "end": 20.667,
+      "speaker": "0"
+    },
+    {
+      "word": "Wichtigste",
+      "start": 20.667,
+      "end": 21.146,
+      "speaker": "0"
+    },
+    {
+      "word": "Ballaststoffe.",
+      "start": 21.146,
+      "end": 21.83,
+      "speaker": "0"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 1.16,
+      "end": 2.12
+    },
+    {
+      "speaker": 0,
+      "start": 6.18,
+      "end": 9.67
+    },
+    {
+      "speaker": 0,
+      "start": 10.91,
+      "end": 11.87
+    },
+    {
+      "speaker": 0,
+      "start": 12.07,
+      "end": 13.94
+    },
+    {
+      "speaker": 0,
+      "start": 17.11,
+      "end": 21.83
+    }
+  ]
+}

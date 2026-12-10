@@ -1,0 +1,562 @@
+{
+  "duration": 67.2,
+  "task": "transcribe",
+  "text": "Food for thought. Three mains. Main one. Six gummies give you ten grams of. Six gummies give you ten grams of fiber. Main two. Twelve vitamins and minerals, no added sugar, great taste. Twelve vitamins. Twelve vit. Twelve vit. Twelve vitamins and no. Twelve vitamins and minerals. No added sugar, great taste. No added sugar, great taste. Main three. Easy to take, full of fiber and they. And they taste very good. And they taste like apple.",
+  "text_with_speakers": "<spk:0> Food for thought. <spk:1> Three mains. Main one. Six gummies give you ten grams of. Six gummies give you ten grams of fiber. Main two. Twelve vitamins and minerals, no added sugar, great taste. Twelve vitamins. Twelve vit. Twelve vit. Twelve vitamins and no. Twelve vitamins and minerals. No added sugar, great taste. No added sugar, great taste. Main three. Easy to take, full of fiber and they. And they taste very good. And they taste like apple.",
+  "words": [
+    {
+      "word": "Food",
+      "start": 0,
+      "end": 0.24,
+      "speaker": "0"
+    },
+    {
+      "word": "for",
+      "start": 0.24,
+      "end": 0.97,
+      "speaker": "0"
+    },
+    {
+      "word": "Three",
+      "start": 2.14,
+      "end": 2.56,
+      "speaker": "1"
+    },
+    {
+      "word": "thought.",
+      "start": 2.16,
+      "end": 3.12,
+      "speaker": "0"
+    },
+    {
+      "word": "mains.",
+      "start": 2.56,
+      "end": 3.04,
+      "speaker": "1"
+    },
+    {
+      "word": "Main",
+      "start": 4.21,
+      "end": 4.56,
+      "speaker": "1"
+    },
+    {
+      "word": "one.",
+      "start": 4.56,
+      "end": 4.83,
+      "speaker": "1"
+    },
+    {
+      "word": "Six",
+      "start": 9.16,
+      "end": 9.6,
+      "speaker": "1"
+    },
+    {
+      "word": "gummies",
+      "start": 9.6,
+      "end": 10,
+      "speaker": "1"
+    },
+    {
+      "word": "give",
+      "start": 10,
+      "end": 10.16,
+      "speaker": "1"
+    },
+    {
+      "word": "you",
+      "start": 10.16,
+      "end": 10.56,
+      "speaker": "1"
+    },
+    {
+      "word": "ten",
+      "start": 10.56,
+      "end": 10.72,
+      "speaker": "1"
+    },
+    {
+      "word": "grams",
+      "start": 10.72,
+      "end": 11.04,
+      "speaker": "1"
+    },
+    {
+      "word": "of.",
+      "start": 11.04,
+      "end": 11.28,
+      "speaker": "1"
+    },
+    {
+      "word": "Six",
+      "start": 11.89,
+      "end": 12.32,
+      "speaker": "1"
+    },
+    {
+      "word": "gummies",
+      "start": 12.32,
+      "end": 12.72,
+      "speaker": "1"
+    },
+    {
+      "word": "give",
+      "start": 12.72,
+      "end": 12.88,
+      "speaker": "1"
+    },
+    {
+      "word": "you",
+      "start": 12.88,
+      "end": 13.04,
+      "speaker": "1"
+    },
+    {
+      "word": "ten",
+      "start": 13.04,
+      "end": 13.2,
+      "speaker": "1"
+    },
+    {
+      "word": "grams",
+      "start": 13.2,
+      "end": 13.52,
+      "speaker": "1"
+    },
+    {
+      "word": "of",
+      "start": 13.52,
+      "end": 13.68,
+      "speaker": "1"
+    },
+    {
+      "word": "fiber.",
+      "start": 13.68,
+      "end": 14.11,
+      "speaker": "1"
+    },
+    {
+      "word": "Main",
+      "start": 15.46,
+      "end": 15.76,
+      "speaker": "1"
+    },
+    {
+      "word": "two.",
+      "start": 15.76,
+      "end": 16.04,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 22.06,
+      "end": 22.4,
+      "speaker": "1"
+    },
+    {
+      "word": "vitamins",
+      "start": 22.4,
+      "end": 22.96,
+      "speaker": "1"
+    },
+    {
+      "word": "and",
+      "start": 22.96,
+      "end": 23.12,
+      "speaker": "1"
+    },
+    {
+      "word": "minerals,",
+      "start": 23.12,
+      "end": 23.76,
+      "speaker": "1"
+    },
+    {
+      "word": "no",
+      "start": 23.76,
+      "end": 23.92,
+      "speaker": "1"
+    },
+    {
+      "word": "added",
+      "start": 23.92,
+      "end": 24.24,
+      "speaker": "1"
+    },
+    {
+      "word": "sugar,",
+      "start": 24.24,
+      "end": 24.88,
+      "speaker": "1"
+    },
+    {
+      "word": "great",
+      "start": 24.88,
+      "end": 25.2,
+      "speaker": "1"
+    },
+    {
+      "word": "taste.",
+      "start": 25.2,
+      "end": 25.59,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 27.95,
+      "end": 28.319,
+      "speaker": "1"
+    },
+    {
+      "word": "vitamins.",
+      "start": 28.319,
+      "end": 28.85,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 32.95,
+      "end": 33.359,
+      "speaker": "1"
+    },
+    {
+      "word": "vit.",
+      "start": 33.359,
+      "end": 33.57,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 34.23,
+      "end": 34.639,
+      "speaker": "1"
+    },
+    {
+      "word": "vit.",
+      "start": 34.639,
+      "end": 34.9,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 37.199,
+      "end": 37.22,
+      "speaker": "1"
+    },
+    {
+      "word": "vitamins",
+      "start": 37.22,
+      "end": 38.18,
+      "speaker": "1"
+    },
+    {
+      "word": "and",
+      "start": 38.239,
+      "end": 38.399,
+      "speaker": "1"
+    },
+    {
+      "word": "no.",
+      "start": 38.399,
+      "end": 38.76,
+      "speaker": "1"
+    },
+    {
+      "word": "Twelve",
+      "start": 40.59,
+      "end": 40.959,
+      "speaker": "1"
+    },
+    {
+      "word": "vitamins",
+      "start": 40.959,
+      "end": 41.679,
+      "speaker": "1"
+    },
+    {
+      "word": "and",
+      "start": 41.679,
+      "end": 41.839,
+      "speaker": "1"
+    },
+    {
+      "word": "minerals.",
+      "start": 41.839,
+      "end": 42.49,
+      "speaker": "1"
+    },
+    {
+      "word": "No",
+      "start": 43.72,
+      "end": 43.919,
+      "speaker": "1"
+    },
+    {
+      "word": "added",
+      "start": 43.919,
+      "end": 44.159,
+      "speaker": "1"
+    },
+    {
+      "word": "sugar,",
+      "start": 44.159,
+      "end": 44.719,
+      "speaker": "1"
+    },
+    {
+      "word": "great",
+      "start": 44.719,
+      "end": 45.039,
+      "speaker": "1"
+    },
+    {
+      "word": "taste.",
+      "start": 45.039,
+      "end": 45.42,
+      "speaker": "1"
+    },
+    {
+      "word": "No",
+      "start": 47.87,
+      "end": 48.079,
+      "speaker": "1"
+    },
+    {
+      "word": "added",
+      "start": 48.079,
+      "end": 48.319,
+      "speaker": "1"
+    },
+    {
+      "word": "sugar,",
+      "start": 48.319,
+      "end": 48.799,
+      "speaker": "1"
+    },
+    {
+      "word": "great",
+      "start": 48.799,
+      "end": 49.119,
+      "speaker": "1"
+    },
+    {
+      "word": "taste.",
+      "start": 49.119,
+      "end": 49.55,
+      "speaker": "1"
+    },
+    {
+      "word": "Main",
+      "start": 51.59,
+      "end": 51.919,
+      "speaker": "1"
+    },
+    {
+      "word": "three.",
+      "start": 51.919,
+      "end": 52.27,
+      "speaker": "1"
+    },
+    {
+      "word": "Easy",
+      "start": 57.42,
+      "end": 57.759,
+      "speaker": "1"
+    },
+    {
+      "word": "to",
+      "start": 57.759,
+      "end": 57.919,
+      "speaker": "1"
+    },
+    {
+      "word": "take,",
+      "start": 57.919,
+      "end": 58.319,
+      "speaker": "1"
+    },
+    {
+      "word": "full",
+      "start": 58.319,
+      "end": 58.559,
+      "speaker": "1"
+    },
+    {
+      "word": "of",
+      "start": 58.559,
+      "end": 58.719,
+      "speaker": "1"
+    },
+    {
+      "word": "fiber",
+      "start": 58.719,
+      "end": 59.359,
+      "speaker": "1"
+    },
+    {
+      "word": "and",
+      "start": 59.359,
+      "end": 59.519,
+      "speaker": "1"
+    },
+    {
+      "word": "they.",
+      "start": 59.519,
+      "end": 59.77,
+      "speaker": "1"
+    },
+    {
+      "word": "And",
+      "start": 60.319,
+      "end": 60.38,
+      "speaker": "1"
+    },
+    {
+      "word": "they",
+      "start": 60.38,
+      "end": 60.719,
+      "speaker": "1"
+    },
+    {
+      "word": "taste",
+      "start": 60.719,
+      "end": 60.959,
+      "speaker": "1"
+    },
+    {
+      "word": "very",
+      "start": 60.959,
+      "end": 61.199,
+      "speaker": "1"
+    },
+    {
+      "word": "good.",
+      "start": 61.199,
+      "end": 61.52,
+      "speaker": "1"
+    },
+    {
+      "word": "And",
+      "start": 62.959,
+      "end": 63,
+      "speaker": "1"
+    },
+    {
+      "word": "they",
+      "start": 63,
+      "end": 63.359,
+      "speaker": "1"
+    },
+    {
+      "word": "taste",
+      "start": 63.359,
+      "end": 63.599,
+      "speaker": "1"
+    },
+    {
+      "word": "like",
+      "start": 63.599,
+      "end": 63.759,
+      "speaker": "1"
+    },
+    {
+      "word": "apple.",
+      "start": 63.759,
+      "end": 64.19,
+      "speaker": "1"
+    }
+  ],
+  "diarization": [
+    {
+      "speaker": 0,
+      "start": 0,
+      "end": 0.97
+    },
+    {
+      "speaker": 1,
+      "start": 2.14,
+      "end": 3.04
+    },
+    {
+      "speaker": 1,
+      "start": 4.21,
+      "end": 4.83
+    },
+    {
+      "speaker": 1,
+      "start": 9.16,
+      "end": 11.28
+    },
+    {
+      "speaker": 1,
+      "start": 11.89,
+      "end": 14.11
+    },
+    {
+      "speaker": 1,
+      "start": 15.46,
+      "end": 16.04
+    },
+    {
+      "speaker": 1,
+      "start": 22.06,
+      "end": 25.59
+    },
+    {
+      "speaker": 1,
+      "start": 27.95,
+      "end": 28.85
+    },
+    {
+      "speaker": 1,
+      "start": 32.95,
+      "end": 33.57
+    },
+    {
+      "speaker": 1,
+      "start": 34.23,
+      "end": 34.9
+    },
+    {
+      "speaker": 1,
+      "start": 37.22,
+      "end": 38.76
+    },
+    {
+      "speaker": 1,
+      "start": 40.59,
+      "end": 42.49
+    },
+    {
+      "speaker": 1,
+      "start": 43.72,
+      "end": 45.42
+    },
+    {
+      "speaker": 1,
+      "start": 47.87,
+      "end": 49.55
+    },
+    {
+      "speaker": 1,
+      "start": 51.59,
+      "end": 52.27
+    },
+    {
+      "speaker": 1,
+      "start": 57.42,
+      "end": 59.77
+    },
+    {
+      "speaker": 1,
+      "start": 60.38,
+      "end": 61.52
+    },
+    {
+      "speaker": 1,
+      "start": 63,
+      "end": 64.19
+    }
+  ]
+}
