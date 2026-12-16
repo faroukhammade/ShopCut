@@ -13,7 +13,7 @@ ShopCut is a mobile web app for TikTok Shop creators. You record a few **hooks**
 | `web-app/editor/` | Editor with 3 tools: Kürzen (trim), Text, Bilder (images). ShopCut uses no music. Reads `edits.json` (EDL format of the Mix Engine) |
 | `website/` | Public landing page (desktop + mobile) and the brands page with request form |
 | `mix-engine/` | Python engine: transcription, take detection, tight cuts, combinations, rendering at 1080×1920 |
-| `docs/` | Developer briefing (final) and technical handover |
+| `docs/` | Developer briefing (final, binding), **developer overview of the latest version** (`ShopCut_Developer_Overview.html`) and technical handover |
 | `brand/` | Logo and icon (SVG + PNG). Brand colours: `#0C0C0E` background · `#17171A` surface · `#22C97A` green · `#6EC1FF` blue · `#C9A7FF` purple · `#F4F4F5` text. Typeface: DM Sans |
 
 ## Run the app

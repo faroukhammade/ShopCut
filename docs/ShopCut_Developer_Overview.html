@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopCut – Entwickler-Übersicht (Stand 16.12.2026)</title>
+<style>
+:root{--bg:#0C0C0E;--card:#17171A;--line:#2A2A2F;--text:#F4F4F5;--muted:#A3A3AD;--green:#22C97A;--blue:#6EC1FF;--purple:#C9A7FF;--red:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:38px;margin:0;letter-spacing:-.5px}h1 b{color:var(--green)}
+h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+p,li{color:#D4D4DA}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(34,201,122,.15);color:var(--green);margin-right:6px}
+.tag.new{background:rgba(110,193,255,.15);color:var(--blue)}
+.tag.todo{background:rgba(255,107,107,.15);color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+a{color:var(--green);overflow-wrap:anywhere}
+.card code{word-break:break-all}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+code{background:#1F1F23;padding:1px 6px;border-radius:6px}
+pre{background:#111114;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;color:#D4D4DA}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+.arch{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:0;margin:14px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-size:14px}
+.box b{display:block;font-size:15px;margin-bottom:4px}
+.ar{text-align:center;color:var(--muted);font-size:20px}
+.rule li{margin:4px 0}
+@media(max-width:700px){.arch{grid-template-columns:1fr}.ar{transform:rotate(90deg)}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="muted" style="font-weight:700;letter-spacing:.5px;font-size:13px">ENTWICKLER-ÜBERSICHT · STAND 16.12.2026</div>
+<h1>Shop<b>Cut</b> – so wird es gebaut</h1>
+<p>ShopCut ist eine Web-App (PWA) für TikTok-Shop-Creator. Der Creator nimmt <b>Hooks, Hauptteile und CTAs</b> je 1–5× auf. ShopCut kombiniert sie automatisch zu vielen fertigen 9:16-Videos (Hook × Hauptteil × CTA).
+Verbindlich ist das <b>Entwickler-Briefing (PDF)</b>. Diese Seite fasst den <b>neuesten Stand des Prototyps</b> zusammen und sagt, was wie gebaut werden soll.</p>
+
+<div class="grid">
+ <div class="card"><b>📱 Live-Prototyp</b><div class="muted" style="font-size:14px;margin-top:4px">Zum Durchklicken am Handy</div><a href="https://faroukhammade.github.io/ShopCut/">faroukhammade.github.io/ShopCut</a></div>
+ <div class="card"><b>💻 Code</b><div class="muted" style="font-size:14px;margin-top:4px">App, Editor, Webseite, Mix-Engine</div><a href="https://github.com/faroukhammade/ShopCut">github.com/faroukhammade/ShopCut</a></div>
+ <div class="card"><b>📄 Briefing</b><div class="muted" style="font-size:14px;margin-top:4px">Verbindliche Vorgabe</div><code>docs/ShopCut_Developer_Briefing_FINAL.pdf</code></div>
+</div>
+
+<h2>1 · Architektur</h2>
+<div class="arch">
+ <div class="box"><b>Web-App (PWA)</b>Handy + Desktop<br><span class="muted">Aufnahme, Projekte, Editor, Planer, Credits</span></div>
+ <div class="ar">⇄</div>
+ <div class="box"><b>API-Server</b>Login, Projekte, Credits, Uploads<br><span class="muted">Datenbank (z. B. Postgres)</span></div>
+ <div class="ar">⇄</div>
+ <div class="box"><b>Mix-Engine (Worker)</b>Python + ffmpeg<br><span class="muted">Erkennen, schneiden, rendern</span></div>
+</div>
+<div class="grid">
+ <div class="card"><b>Speicher</b><p class="muted" style="margin:4px 0 0;font-size:14px">Rohclips, Produktbilder und fertige MP4s in einem Objekt-Speicher (S3/R2). Fertige Videos werden nach einer festen Zeit automatisch gelöscht.</p></div>
+ <div class="card"><b>Spracherkennung</b><p class="muted" style="margin:4px 0 0;font-size:14px">ElevenLabs Scribe (Wort-Zeitstempel). Der API-Schlüssel liegt nur auf dem Server, nie in der App.</p></div>
+ <div class="card"><b>Warteschlange</b><p class="muted" style="margin:4px 0 0;font-size:14px">Render-Jobs laufen im Hintergrund. Die App zeigt Fortschritt in %. Fertig → E-Mail/Push. Schlägt ein Job fehl, gehen die Credits zurück.</p></div>
+</div>
+
+<h2>2 · Ablauf „Neues Projekt“ (wie im Prototyp)</h2>
+<div class="flow"><span>1 Produkt</span><i>→</i><span>2 Clips planen + Sicherheits-Score</span><i>→</i><span>3 Aufnehmen / Hochladen</span><i>→</i><span>4 Einstellungen</span><i>→</i><span>Videos werden erstellt (%)</span><i>→</i><span>Ergebnis</span><i>→</i><span>Planer / Teilen</span></div>
+
+<h3>Schritt 1 – Produkt <span class="tag new">neu</span></h3>
+<ul>
+ <li><b>Empfohlenes Produkt:</b> kommt mit fertigem KI-Skript (je 5 Hooks/Hauptteile/CTAs, nur freigegebene Aussagen).</li>
+ <li><b>Eigenes Produkt:</b> <b>Produktname</b> (kein Shop-Link), <b>bis zu 5 Produktbilder</b> und <b>Skript</b>. Die Bilder gehören nur zu diesem Produkt.
+  Beim Skript wählt der Creator zwischen <b>„Eigenes Skript“</b> (pro Teil eine Zeile pro Clip, landet im Teleprompter) und <b>„Ohne Skript starten“</b> (freies Sprechen).</li>
+</ul>
+
+<h3>Schritt 2 – Clips planen</h3>
+<ul>
+ <li>Anzahl Hooks / Hauptteile / CTAs je 1–5. Mögliche Videos = H × M × C. Ein Regler legt fest, wie viele davon gerendert werden.</li>
+ <li><b>Sicherheits-Score</b> (Anti-Duplikat): mehr verschiedene Clips und Produktbilder = sicherer, weniger Videos als das Maximum = sicherer. Die Formel steht im Prototyp in <code>score()</code>.</li>
+</ul>
+
+<h3>Schritt 3 – Aufnehmen <span class="tag new">neu</span></h3>
+<ul>
+ <li>Jeder Clip ist ein <b>Kreis 1–5</b>. Reihenfolge: erst alle Hooks, dann alle Hauptteile, dann alle CTAs.</li>
+ <li><b>Teleprompter</b> zeigt den Text des aktuellen Clips. <b>„↻ Text wechseln“</b> nimmt die nächste Skript-Zeile. <b>„✎ Text“</b> lässt den Creator eigenen Text eintippen. Einen „Überspringen“-Knopf gibt es nicht.</li>
+ <li><b>Kamera wechseln:</b> Selfie ↔ Rückkamera (<code>facingMode: user / environment</code>).</li>
+ <li><b>Nach dem Stoppen</b> wird der Take sofort gespeichert und der nächste Clip ist dran. Zwischendurch gibt es keine Vorschau.</li>
+ <li><b>Ist ein Teil fertig</b> (z. B. alle Hooks), kommt eine Übersicht aller Takes mit <b>▶ Ansehen</b>, <b>↺ Neu</b> und <b>✎ Text</b>. Danach geht es weiter mit „Hauptteile aufnehmen“ oder „Zur Übersicht“.</li>
+ <li><b>Take kürzen:</b> In der Vorschau legen zwei Griffe Anfang und Ende fest. Gespeichert werden <code>a</code> und <code>b</code> in Sekunden. Die Mix-Engine bekommt nur diesen Teil, so hat die KI weniger zu tun.</li>
+ <li>In der Übersicht öffnet ein Tipp auf einen Kreis mit ✓ dieselbe Vorschau.</li>
+ <li><b>Alternative Hochladen:</b> ein Video pro Teil (alle Takes mit kurzer Pause dazwischen). Die Engine findet die Takes dann selbst.</li>
+ <li><b>Hochladen im Hintergrund:</b> Jeder gespeicherte Take wird sofort hochgeladen. Wenn das Netz abbricht, wird es wieder versucht, es darf nichts verloren gehen.</li>
+</ul>
+
+<h3>Schritt 4 – Einstellungen</h3>
+<ul>
+ <li>Untertitel-Stil (Gelb / Grün / Klassisch / Box), Look (Original / leicht kräftiger) und Produktbilder ein/aus.</li>
+ <li><b>Keine Musik</b>, nirgends (siehe Regeln).</li>
+</ul>
+
+<h3>Danach</h3>
+<ul>
+ <li><b>Videos werden erstellt:</b> Fortschritt in % mit geschätzter Dauer. Die App darf geschlossen werden.</li>
+ <li><b>Ergebnis:</b> Galerie, Dateiname nach dem Muster <code>Produkt_H2-M1-C3.mp4</code>, einzeln oder als ZIP laden, Editor, in den Planer.</li>
+ <li><b>Posting-Planer:</b> Kalender. „Teilen“ öffnet TikTok und kopiert dabei automatisch die Beschreibung mit Hashtags inkl. <code>#shopycut</code>. ShopCut lädt <b>nicht</b> selbst hoch.</li>
+ <li><b>Editor</b> (zum Nachbessern): <b>3 Werkzeuge</b> – Kürzen, Text, Bilder. Keine Zeitleiste mit Spuren, keine Fachbegriffe, Rückgängig + „Auf Automatik zurücksetzen“, speichert automatisch.</li>
+</ul>
+
+<h2>3 · Feste Regeln</h2>
+<div class="card rule"><ul style="margin:0;padding-left:20px">
+ <li><b>Keine Musik</b> in der ganzen App: kein Musik-Werkzeug, keine Hintergrundmusik. Die Engine fügt nie Musik hinzu.</li>
+ <li><b>Export</b> nur MP4, <b>1080 × 1920 (9:16)</b>, 30 fps, SDR BT.709. Größeres Material wird verkleinert.</li>
+ <li>Pausen zwischen Sätzen <b>eng schneiden</b>, Versprecher und Wiederholungen raus, Ausrufe und Gestik außerhalb des Skripts raus.</li>
+ <li>Jede Beschreibung enthält immer <code>#shopycut</code>.</li>
+ <li><b>Credits:</b> laut Entscheidung vom 15.12.2026 <b>2 Credits pro fertigem Video</b> (der Prototyp zeigt noch 1). Credits werden beim Start des Renderns abgezogen, bei Fehlern gutgeschrieben.</li>
+ <li>Abos nur für Creator. Marken nur über das Anfrageformular, ohne feste Pakete und ohne Umsatzversprechen.</li>
+ <li>Impressum, Datenschutz und AGB laufen über <b>HSTRY</b>.</li>
+</ul></div>
+
+<h2>4 · Datenmodell (aus dem Prototyp)</h2>
+<pre>{
+  "project": {
+    "id": "p123", "status": "aufnahme | render | fertig",
+    "product": "getgumz | more | miralina | own",
+    "own": {                                  // nur bei eigenem Produkt
+      "name": "Mein Protein Riegel",
+      "images": ["s3://…/img1.jpg"],          // max. 5, gehören nur zu diesem Produkt
+      "scriptMode": "script | free",
+      "script": { "hooks": ["…"], "mains": ["…"], "ctas": ["…"] }
+    },
+    "plan": { "h": 2, "m": 2, "c": 2, "images": 2, "videos": 8 },
+    "clips": {
+      "hooks": [ { "url": "s3://…/hook1.webm", "len": 3.2, "a": 0.8, "b": 2.6,   // a/b = gekürzter Bereich in Sekunden
+                   "text": "Mein Snack nach dem Gym." } ],
+      "mains": [ … ], "ctas": [ … ]
+    },
+    "style": { "subtitles": "gelb", "look": "original", "productImages": true }
+  }
+}</pre>
+
+<h2>5 · API-Vorschlag</h2>
+<table>
+ <tr><th>Aufruf</th><th>Was er tut</th></tr>
+ <tr><td><code>POST /projects</code></td><td>Projekt anlegen (Produkt, Plan)</td></tr>
+ <tr><td><code>POST /projects/:id/clips/:part/:i</code></td><td>Take hochladen (Upload im Hintergrund, wiederholbar)</td></tr>
+ <tr><td><code>PATCH /projects/:id/clips/:part/:i</code></td><td>Kürzung <code>a</code>/<code>b</code> oder Text speichern</td></tr>
+ <tr><td><code>POST /projects/:id/images</code></td><td>Produktbild hochladen (eigenes Produkt)</td></tr>
+ <tr><td><code>POST /projects/:id/render</code></td><td>Rendern starten, Credits abziehen, Job in die Warteschlange</td></tr>
+ <tr><td><code>GET /projects/:id/progress</code></td><td>Fortschritt in % und Restzeit</td></tr>
+ <tr><td><code>GET /projects/:id/videos</code></td><td>Fertige Videos (MP4, Vorschaubild, Edit-JSON)</td></tr>
+ <tr><td><code>PUT /videos/:id/edit</code></td><td>Änderungen aus dem Editor speichern, Video neu rendern</td></tr>
+</table>
+
+<h2>6 · Mix-Engine (vorhanden, im Repo)</h2>
+<pre>cd mix-engine
+pip install -r requirements.txt        # + ffmpeg
+python3 -m shopcut.engine detect examples/getgumz/project.json
+python3 -m shopcut.engine run examples/getgumz/project.json --out out/ --max 12</pre>
+<ul>
+ <li>Ablauf: transkribieren → Takes erkennen → Versprecher und Pausen schneiden → kombinieren → rendern.</li>
+ <li>Ausgabe: MP4s, pro Video eine <code>*.edit.json</code> (für den Editor), <code>report.html</code>, <code>manifest.json</code>.</li>
+ <li><span class="tag todo">zu bauen</span> Die Engine soll die Kürzungen <code>a</code>/<code>b</code> aus der App übernehmen und nur diesen Teil verarbeiten.</li>
+ <li><span class="tag todo">zu bauen</span> Die Engine als Worker hinter der API betreiben (Docker), mit Fortschrittsmeldung in %.</li>
+</ul>
+
+<h2>7 · Was schon da ist – und was gebaut werden muss</h2>
+<table>
+ <tr><th>Bereich</th><th>Prototyp (Repo)</th><th>Zu bauen</th></tr>
+ <tr><td>Web-App / PWA</td><td><span class="tag">fertig</span> komplette Oberfläche + Ablauf, installierbar</td><td>echte Daten statt Demo, Login (E-Mail, Google, Apple)</td></tr>
+ <tr><td>Aufnahme</td><td><span class="tag">fertig</span> Kamera, Teleprompter, Kreise, Takes-Übersicht, Kürzen, Text wechseln</td><td>Upload in den Speicher, Wiederaufnahme bei Netzabbruch</td></tr>
+ <tr><td>Mix-Engine</td><td><span class="tag">fertig</span> lokal per Befehl</td><td>Server/Worker, Warteschlange, a/b-Kürzung übernehmen</td></tr>
+ <tr><td>Editor</td><td><span class="tag">fertig</span> 3 Werkzeuge, liest <code>edit.json</code></td><td>Speichern → neu rendern</td></tr>
+ <tr><td>Credits & Abo</td><td>Oberfläche</td><td>Zahlung (Karte, PayPal, Apple Pay, Google Pay), Rechnungen, Verlauf</td></tr>
+ <tr><td>Planer</td><td>Oberfläche</td><td>Kalender speichern, Teilen → TikTok mit kopierter Beschreibung</td></tr>
+ <tr><td>Admin</td><td>–</td><td>Nutzer, Credits, Zahlungen, Produkte, Marken-Anfragen, Auswertungen</td></tr>
+</table>
+
+<h2>8 · Repo-Struktur</h2>
+<pre>web-app/          Handy-App (PWA): index.html, manifest, sw.js, icons/
+web-app/editor/   Editor (3 Werkzeuge), edits.json = Beispieldaten
+website/          Startseite + Marken-Seite (Desktop/Handy)
+mix-engine/       Python-Engine mit Beispielen
+docs/             Briefing (verbindlich), Technical Handover, diese Übersicht
+brand/            Logo (SVG/PNG). Farben: #0C0C0E · #17171A · #22C97A · #6EC1FF · #C9A7FF · Schrift DM Sans</pre>
+
+<p class="muted" style="margin-top:40px;font-size:13px">Fragen zum Ablauf oder Design: Farok (ShopCut). Bei Widersprüchen gilt das Entwickler-Briefing.</p>
+</div></body>
+</html>
