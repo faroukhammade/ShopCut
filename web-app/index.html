@@ -58,6 +58,11 @@ body{display:flex;align-items:center;justify-content:center;gap:56px}
 .apps div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer}
 .apps i{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-style:normal;border:1px solid #3A3A40}
 .toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#22C97A;color:#04140B;font-weight:700;font-size:13px;padding:10px 16px;border-radius:18px;z-index:30;white-space:nowrap}
+/* trim bar: start/end of one take */
+.trimbar{position:relative;height:48px;border-radius:12px;background:#2A2A2F;margin-top:12px;touch-action:none;user-select:none}
+.trimbar .tk{position:absolute;top:0;bottom:0;background:rgba(34,201,122,.22);border-top:3px solid #22C97A;border-bottom:3px solid #22C97A}
+.trimbar .th{position:absolute;top:-4px;bottom:-4px;width:22px;margin-left:-11px;border-radius:8px;background:#22C97A;color:#04140B;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:ew-resize;touch-action:none}
+.trimbar .pl{position:absolute;top:4px;bottom:4px;width:2px;background:#fff;border-radius:1px;pointer-events:none}
 textarea.t{width:100%;border-radius:14px;background:#17171A;border:1px solid #2A2A2F;color:#F4F4F5;padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.4;resize:vertical;margin-top:6px}
 input.t{width:100%;height:50px;border-radius:14px;background:#17171A;border:1px solid #2A2A2F;color:#F4F4F5;padding:0 14px;font-family:inherit;font-size:15px}
 .tabsel{display:flex;background:#17171A;border:1px solid #2A2A2F;border-radius:16px;padding:4px;gap:4px}
@@ -233,10 +238,10 @@ function circles(k,c,size,cur){return [...Array(need(k))].map((_,i)=>{const ok=!
 R.new3=()=>{const d=S.draft,p=prod(d),pl=d.plan;const tot=pl.h+pl.m+pl.c,dn=PARTS.reduce((a,[k])=>a+doneN(k),0);
  let nextPart=PARTS.find(([k])=>doneN(k)<need(k));
  return `<div class="scr">${hd('Aufnehmen','Schritt 3 von 4 · '+p.name,'new2')}<div class="body">
- <div class="card" style="background:rgba(34,201,122,.08);border-color:rgba(34,201,122,.3)"><b>So geht's</b><div class="muted small" style="margin-top:6px;line-height:1.5">Erst alle Hooks nacheinander, dann alle Hauptteile, dann alle CTAs. Jeder Kreis ist ein Clip – der Teleprompter zeigt dir den Text. Kreis mit ✓ antippen = ansehen oder neu aufnehmen.</div></div>
+ <div class="card" style="background:rgba(34,201,122,.08);border-color:rgba(34,201,122,.3)"><b>So geht's</b><div class="muted small" style="margin-top:6px;line-height:1.5">Erst alle Hooks nacheinander, dann alle Hauptteile, dann alle CTAs. Jeder Kreis ist ein Clip – der Teleprompter zeigt dir den Text. Kreis mit ✓ antippen = ansehen, Anfang & Ende kürzen oder neu aufnehmen.</div></div>
  ${PARTS.map(([k,l,c])=>`<div class="part"><div class="top"><div class="dot" style="background:${c}"></div><b style="flex:1">${l}</b><span class="badge" style="${doneN(k)===need(k)?'background:rgba(34,201,122,.15);color:#22C97A':'background:#2A2A2F;color:#A3A3AD'}">${doneN(k)===need(k)?'✓ ':''}${doneN(k)}/${need(k)}</span></div>
   <div style="display:flex;gap:10px;margin-bottom:12px">${circles(k,c,46,-1)}</div>
-  ${doneN(k)<need(k)?`<div class="row"><div class="btn sm" style="flex:1;background:${c};color:#0C0C0E" onclick="recAt('${k}',firstEmpty('${k}'))">● ${doneN(k)?'Weiter':'Alle aufnehmen'}</div><div class="btn sec sm" onclick="upload('${k}')">⇪ Hochladen</div></div>`:`<div class="row"><div class="btn sm sec" style="flex:1" onclick="showTakes('${k}')">▶ Takes ansehen</div><div class="btn sm sec" onclick="upload('${k}')">⇪ Hochladen</div></div>`}</div>`).join('')}
+  ${doneN(k)<need(k)?`<div class="row"><div class="btn sm" style="flex:1;background:${c};color:#0C0C0E" onclick="recAt('${k}',firstEmpty('${k}'))">● ${doneN(k)?'Weiter':'Alle aufnehmen'}</div><div class="btn sec sm" onclick="upload('${k}')">⇪ Hochladen</div></div>`:`<div class="row"><div class="btn sm sec" style="flex:1" onclick="showTakes('${k}')">✂ Takes kürzen</div><div class="btn sm sec" onclick="upload('${k}')">⇪ Hochladen</div></div>`}</div>`).join('')}
  <div class="card row" style="padding:12px 16px">${gauge(pl,false)}<div style="flex:1"><b>${countOf(pl)} Videos</b><div class="muted small" style="margin-top:2px">${pl.h} Hooks × ${pl.m} Hauptteile × ${pl.c} CTAs</div><div class="small g" style="margin-top:6px;cursor:pointer;font-weight:700" onclick="go('new2')">Ändern</div></div></div>
  <button class="btn" style="${allDone()?'':'opacity:.45'}" onclick="${allDone()?"go('new4')":`toast('Noch ${tot-dn} Clip(s) fehlen')`}">Weiter · ${dn}/${tot} Clips</button>
  <div class="muted small" style="text-align:center;margin-top:10px;cursor:pointer" onclick="demoFill()">Demo: alle Clips als aufgenommen markieren</div></div></div>`;};
@@ -266,20 +271,43 @@ function recInner(part){const lab=labOf(part),i=S.recIdx||0,N=need(part);
   <div class="tp" style="top:156px"><div class="row" style="gap:8px"><div class="small" style="flex:1;font-weight:700;letter-spacing:.5px;color:${lab[2]}">${lab[3].toUpperCase()} ${i+1} VON ${N}${t?' · TELEPROMPTER':''}</div><span class="small" style="cursor:pointer;font-weight:700;color:#D4D4DA" onclick="editLine('${part}',${i})">✎ Text</span></div>
    <div class="l" style="margin-top:10px;color:#fff">${t?esc(t):`Sag deinen ${lab[3]} in deinen eigenen Worten.`}</div></div>`;}
 function doneScreen(part){const lab=labOf(part),N=need(part),nx=PARTS.find(([k])=>doneN(k)<need(k));
- return `<div class="tp" style="top:96px;bottom:24px;overflow:auto"><div style="text-align:center"><div style="font-size:34px">✓</div><div class="l">Alle ${N} ${lab[1]} fertig!</div><div class="muted small" style="margin-top:4px">Schau dir deine Takes an oder nimm einzelne neu auf.</div></div>
+ return `<div class="tp" style="top:96px;bottom:24px;overflow:auto"><div style="text-align:center"><div style="font-size:34px">✓</div><div class="l">Alle ${N} ${lab[1]} fertig!</div><div class="muted small" style="margin-top:4px">Schau dir deine Takes an, kürz Anfang & Ende oder nimm einzelne neu auf.</div></div>
   ${takeRows(part)}
   ${nx?`<div class="btn" style="margin-top:14px;background:${nx[2]};color:#0C0C0E" onclick="S.recDone=false;recAt('${nx[0]}',firstEmpty('${nx[0]}'))">Weiter: ${nx[1]} aufnehmen →</div>`:`<div class="btn" style="margin-top:14px" onclick="stopCam();go('new4')">Alle Clips fertig – weiter →</div>`}
   <div class="btn sec" style="margin-top:10px" onclick="S.recDone=false;stopCam();go('new3')">Zur Übersicht</div></div>`;}
 function takeRows(part){const lab=labOf(part);return [...Array(need(part))].map((_,i)=>{const c=S.draft.clips[part][i],t=lineText(part,i);
- return `<div style="background:#1F1F23;border-radius:14px;padding:10px 12px;margin-top:10px;text-align:left"><div class="row" style="gap:8px"><b style="flex:1;color:${lab[2]}">${lab[3]} ${i+1}</b><span class="muted small">${c?(c.dur||'✓'):'fehlt noch'}</span></div>
+ return `<div style="background:#1F1F23;border-radius:14px;padding:10px 12px;margin-top:10px;text-align:left"><div class="row" style="gap:8px"><b style="flex:1;color:${lab[2]}">${lab[3]} ${i+1}</b><span class="muted small">${c?durOf(c):'fehlt noch'}</span></div>
   ${t?`<div class="small" style="margin-top:4px;color:#D4D4DA">„${esc(t)}“</div>`:''}
   <div class="row" style="margin-top:8px;gap:6px">${c?`<div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="previewTake('${part}',${i})">▶ Ansehen</div>`:''}<div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="closeSheet();redo('${part}',${i})">${c?'↺ Neu':'● Aufnehmen'}</div><div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="editLine('${part}',${i})">✎ Text</div></div></div>`;}).join('');}
 function showTakes(k){sheet(`<b style="font-size:18px">${labOf(k)[1]} – deine Takes</b>${takeRows(k)}`);}
+const fmtS=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',')+' s';
+const durOf=c=>c&&c.len?fmtS(Math.max(0,(c.b??c.len)-(c.a||0)))+(c.a>0.05||(c.b!=null&&c.b<c.len-0.05)?' ✂':''):(c?(c.dur||'✓'):'');
+// preview one take and trim it: drag the green handles = where the take starts and ends
 function previewTake(part,i){const c=S.draft.clips[part][i];if(!c){recAt(part,i);return;}const lab=labOf(part),t=lineText(part,i);closeSheet();
- sheet(`<div class="row"><b style="flex:1;font-size:18px">${lab[3]} ${i+1}</b><span class="muted small">${c.dur||''}</span></div>${t?`<div class="muted small" style="margin-top:4px">„${esc(t)}“</div>`:''}
-  <video src="${c.url||DEMO[part]}" autoplay controls playsinline style="display:block;width:100%;max-height:50vh;border-radius:14px;margin-top:12px;background:#000"></video>${c.url?'':'<div class="muted small" style="margin-top:6px">Demo-Clip – hier siehst du später deine eigene Aufnahme.</div>'}
-  <div class="row" style="margin-top:12px"><div class="btn sec" style="flex:1" onclick="closeSheet();redo('${part}',${i})">↺ Neu aufnehmen</div><div class="btn sec" style="flex:1" onclick="editLine('${part}',${i})">✎ Text</div></div>
-  <div class="btn" style="margin-top:10px" onclick="closeSheet()">✓ Passt so</div>`);}
+ sheet(`<div class="row"><b style="flex:1;font-size:18px">${lab[3]} ${i+1}</b><span class="muted small" id="tlen">${durOf(c)}</span></div>${t?`<div class="muted small" style="margin-top:4px">„${esc(t)}“</div>`:''}
+  <div style="position:relative;margin-top:12px"><video id="pv" src="${c.url||DEMO[part]}" playsinline preload="auto" style="display:block;width:100%;max-height:44vh;border-radius:14px;background:#000"></video>
+   <div id="pvp" onclick="pvToggle()" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><div id="pvi" style="width:64px;height:64px;border-radius:32px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:24px">▶</div></div></div>
+  ${c.url?'':'<div class="muted small" style="margin-top:6px">Demo-Clip – hier siehst du später deine eigene Aufnahme.</div>'}
+  <div class="row" style="margin-top:14px"><b style="flex:1">✂ Anfang & Ende kürzen</b><span class="small g" style="cursor:pointer;font-weight:700" onclick="trimReset('${part}',${i})">Zurücksetzen</span></div>
+  <div class="muted small" style="margin-top:2px">Zieh die grünen Griffe: links = wo der Take anfängt, rechts = wo er aufhört.</div>
+  <div class="trimbar" id="tbar"><div class="tk" id="tkeep"></div><div class="pl" id="tpl"></div><div class="th" id="th1">‹</div><div class="th" id="th2">›</div></div>
+  <div class="row" style="margin-top:14px"><div class="btn sec" style="flex:1" onclick="closeSheet();redo('${part}',${i})">↺ Neu aufnehmen</div><div class="btn sec" style="flex:1" onclick="editLine('${part}',${i})">✎ Text</div></div>
+  <div class="btn" style="margin-top:10px" onclick="closeSheet();refreshAny()">✓ Fertig</div>`);
+ bindTrim(c);}
+function pvToggle(){const v=document.getElementById('pv');if(!v)return;if(v.paused){v.play().catch(()=>{});}else v.pause();}
+function bindTrim(c){const v=document.getElementById('pv'),bar=document.getElementById('tbar'),k=document.getElementById('tkeep'),h1=document.getElementById('th1'),h2=document.getElementById('th2'),pl=document.getElementById('tpl'),ic=document.getElementById('pvi');
+ let L=0;const draw=()=>{if(!L)return;const W=bar.clientWidth,x=s=>s/L*W;h1.style.left=x(c.a)+'px';h2.style.left=x(c.b)+'px';k.style.left=x(c.a)+'px';k.style.width=Math.max(0,x(c.b)-x(c.a))+'px';
+   pl.style.left=x(Math.min(Math.max(v.currentTime,0),L))+'px';const tl=document.getElementById('tlen');if(tl)tl.textContent=durOf(c);};
+ const ready=()=>{if(!isFinite(v.duration)||!v.duration)return;L=v.duration;c.len=L;if(c.a==null)c.a=0;if(c.b==null||c.b>L)c.b=L;v.currentTime=c.a;draw();};
+ v.addEventListener('loadedmetadata',()=>{if(!isFinite(v.duration)){v.currentTime=1e7;v.addEventListener('timeupdate',function fix(){if(isFinite(v.duration)){v.removeEventListener('timeupdate',fix);ready();}});}else ready();});
+ v.addEventListener('timeupdate',()=>{if(L&&!v.paused&&v.currentTime>=c.b-0.03){v.currentTime=c.a;}draw();});
+ v.addEventListener('play',()=>{if(L&&(v.currentTime<c.a||v.currentTime>=c.b-0.05))v.currentTime=c.a;ic.style.opacity=0;});
+ v.addEventListener('pause',()=>{ic.style.opacity=1;});
+ [[h1,'a'],[h2,'b']].forEach(([h,key])=>h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!L)return;h.setPointerCapture(e.pointerId);v.pause();
+  h.onpointermove=m=>{const r=bar.getBoundingClientRect();let t=(m.clientX-r.left)/r.width*L;t=key==='a'?Math.max(0,Math.min(t,c.b-0.3)):Math.min(L,Math.max(t,c.a+0.3));c[key]=Math.round(t*10)/10;v.currentTime=c[key];draw();};
+  h.onpointerup=()=>{h.onpointermove=null;v.currentTime=c.a;draw();};});
+ if(v.readyState>=1)v.dispatchEvent(new Event('loadedmetadata'));}
+function trimReset(part,i){const c=S.draft.clips[part][i];if(!c)return;c.a=0;c.b=c.len||null;previewTake(part,i);toast('Ganzer Take');}
 function redo(part,i){S.review=null;recAt(part,i);}
 function editLine(part,i){const lab=labOf(part);closeSheet();
  sheet(`<b style="font-size:18px">${lab[3]} ${i+1} – Text</b><div class="muted small" style="margin-top:4px">Das zeigt dir der Teleprompter beim Aufnehmen.</div>

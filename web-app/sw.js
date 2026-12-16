@@ -1,6 +1,6 @@
 // ShopCut service worker – caches the app shell so the PWA opens offline.
 // Videos are cached on first play (network first, cache fallback).
-const CACHE = 'shopcut-v3';
+const CACHE = 'shopcut-v4';
 const SHELL = ['./', './index.html', './editor/index.html', './editor/edits.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './a/dm-sans-latin-400-normal.woff2', './a/dm-sans-latin-500-normal.woff2', './a/dm-sans-latin-700-normal.woff2'];
