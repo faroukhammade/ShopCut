@@ -51,18 +51,19 @@ body{display:flex;align-items:center;justify-content:center;gap:56px}
 .grid .v span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:8px}
 .prod{border-radius:24px;padding:18px;position:relative;overflow:hidden;margin-bottom:12px;cursor:pointer;min-height:150px}
 .prod img.pk{position:absolute;right:10px;bottom:-6px;height:150px}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#1D1D21;border-radius:28px 28px 0 0;padding:14px 20px 34px;z-index:10;animation:up .25s ease}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:#1D1D21;border-radius:28px 28px 0 0;padding:14px 20px 34px;z-index:10;animation:up .25s ease}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .shade{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:9}
 .apps{display:flex;justify-content:space-between;margin:16px 0}
 .apps div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer}
 .apps i{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-style:normal;border:1px solid #3A3A40}
 .toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#22C97A;color:#04140B;font-weight:700;font-size:13px;padding:10px 16px;border-radius:18px;z-index:30;white-space:nowrap}
+textarea.t{width:100%;border-radius:14px;background:#17171A;border:1px solid #2A2A2F;color:#F4F4F5;padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.4;resize:vertical;margin-top:6px}
 input.t{width:100%;height:50px;border-radius:14px;background:#17171A;border:1px solid #2A2A2F;color:#F4F4F5;padding:0 14px;font-family:inherit;font-size:15px}
 .tabsel{display:flex;background:#17171A;border:1px solid #2A2A2F;border-radius:16px;padding:4px;gap:4px}
 .tabsel div{flex:1;text-align:center;padding:9px;border-radius:12px;font-size:13px;color:#8A8A94;cursor:pointer}.tabsel div.on{background:#2A2A2F;color:#F4F4F5;font-weight:700}
 .rec{position:absolute;inset:0;background:#000}
-.rec video,.rec .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec #cam,.rec .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rec .ph{background:linear-gradient(180deg,#2a2a2f,#111);display:flex;align-items:flex-end;justify-content:center;color:#8A8A94;font-size:13px;text-align:center;padding:40px 40px 170px;line-height:1.45}
 .tp{position:absolute;left:14px;right:14px;top:110px;background:rgba(12,12,14,.78);border-radius:22px;padding:16px 18px;backdrop-filter:blur(6px)}
 .tp .l{font-size:24px;font-weight:700;line-height:1.3}
@@ -145,20 +146,42 @@ R.projects=()=>`<div class="scr">${hd('Projekte','Hallo '+(S.user?S.user.name:''
    <div style="flex:1;min-width:0"><b style="font-size:15px">${p.name}</b><div class="muted small" style="margin-top:3px">${p.date}</div>
    <div style="margin-top:8px">${p.status==='fertig'?`<span class="badge" style="background:rgba(34,201,122,.15);color:#22C97A">✓ ${p.videos} Videos fertig</span>`:p.status==='render'?`<span class="badge" style="background:rgba(110,193,255,.15);color:#6EC1FF">Wird erstellt …</span>`:`<span class="badge" style="background:rgba(255,122,26,.15);color:#FF9A4D">Aufnahme ${Object.values(p.done||{}).filter(Boolean).length}/3</span>`}</div></div><div class="muted" style="font-size:22px">›</div></div>`).join('')}
  </div>${nav('projects')}</div>`;
-function freshDraft(product){return {id:'p'+Date.now(),product,plan:{h:3,m:3,c:3,i:1,n:null},imgs:[],clips:{hooks:[],mains:[],ctas:[]}};}
+function freshDraft(product){const P3=()=>({hooks:[],mains:[],ctas:[]});
+ return {id:'p'+Date.now(),product,plan:{h:3,m:3,c:3,i:product==='own'?0:1,n:null},imgs:[],clips:P3(),
+  ownName:'',ownImgs:[],ownMode:'script',ownRaw:{hooks:'',mains:'',ctas:''},ownScript:P3(),lines:P3(),custom:P3()};}
+const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// current product: a recommended one, or the creator's own product (name, own pictures, own script or none)
+function prod(d){d=d||S.draft||{};if(PRODUCTS[d.product])return PRODUCTS[d.product];
+ const sc=d.ownMode==='script'&&d.ownScript?d.ownScript:{hooks:[],mains:[],ctas:[]};
+ return {name:d.ownName||'Eigenes Produkt',brand:d.ownName||'Eigenes Produkt',bg:'#2A2A2F',logo:'',pack:'',script:sc,tags:'#tiktokshop #fyp #shopycut',own:true};}
 function openProject(id){const p=S.projects.find(x=>x.id===id);if(p.status==='fertig'){go('results-'+id);return;}
  if(!S.draft||S.draft.id!==id){S.draft=freshDraft(id==='more'?'more':'getgumz');S.draft.id=id;if(id==='more'){S.draft.plan={h:3,m:3,c:3,i:2,n:null};S.draft.clips.hooks=[0,1,2].map(k=>({name:'Hook '+(k+1),dur:'0:0'+(6+k)}));}}
  go('new3');}
 function newProject(){S.draft=freshDraft(null);go('new1');}
 
-R.new1=()=>`<div class="scr">${hd('Neues Projekt','Schritt 1 von 4 · Produkt','projects')}<div class="body">
+R.new1=()=>{const d=S.draft,own=d.product==='own';
+ return `<div class="scr">${hd('Neues Projekt','Schritt 1 von 4 · Produkt','projects')}<div class="body">
  <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin-bottom:10px">AUS „EMPFOHLEN“ – MIT FERTIGEM SKRIPT</div>
- ${Object.entries(PRODUCTS).map(([k,p])=>`<div class="card pj" onclick="pickProduct('${k}')" style="${S.draft&&S.draft.product===k?'border-color:#22C97A':''}"><div class="th" style="width:56px;height:56px;background:${p.bg} url(${p.pack}) center/contain no-repeat"></div><div style="flex:1"><b>${p.name}</b><div class="small g" style="margin-top:3px">Du verdienst ${p.earn} pro Verkauf</div></div><div style="font-size:20px">${S.draft&&S.draft.product===k?'✓':'›'}</div></div>`).join('')}
+ ${Object.entries(PRODUCTS).map(([k,p])=>`<div class="card pj" onclick="pickProduct('${k}')" style="${d.product===k?'border-color:#22C97A':''}"><div class="th" style="width:56px;height:56px;background:${p.bg} url(${p.pack}) center/contain no-repeat"></div><div style="flex:1"><b>${p.name}</b><div class="small g" style="margin-top:3px">Du verdienst ${p.earn} pro Verkauf</div></div><div style="font-size:20px">${d.product===k?'✓':'›'}</div></div>`).join('')}
  <div class="muted small" style="font-weight:700;letter-spacing:.5px;margin:18px 0 10px">ODER EIGENES PRODUKT</div>
- <div class="card"><input class="t" placeholder="Link zum Produkt im TikTok Shop"><div class="row" style="margin-top:10px"><div class="btn sec sm" onclick="addImgs()" style="flex:1">📷 Produktbilder</div><div class="btn sec sm" style="flex:1" onclick="pickProduct('own')">Übernehmen</div></div>
- <div class="muted small" style="margin-top:10px">Bei eigenen Produkten schreibst du deinen Text selbst – Vorlagen helfen dir.</div></div>
- <button class="btn" style="margin-top:8px" onclick="S.draft.product?go('new2'):toast('Bitte ein Produkt wählen')">Weiter</button></div></div>`;
-function pickProduct(k){S.draft.product=k==='own'?'getgumz':k;render();}
+ <div class="card" style="${own?'border-color:#22C97A':''}">
+  <div class="row"><b style="flex:1">Eigenes Produkt</b>${own?'<span class="g" style="font-weight:700">✓ gewählt</span>':''}</div>
+  <input class="t" id="ownName" placeholder="Name vom Produkt" value="${esc(d.ownName)}" oninput="S.draft.ownName=this.value" style="margin-top:10px">
+  <div class="muted small" style="margin-top:14px;font-weight:700">Produktbilder</div>
+  <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${d.ownImgs.map((u,j)=>`<div style="position:relative;width:56px;height:56px;border-radius:12px;background:#2A2A2F url(${u}) center/cover"><div onclick="rmOwnImg(${j})" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;background:#0C0C0E;border:1px solid #3A3A40;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer">✕</div></div>`).join('')}${d.ownImgs.length<5?`<div onclick="addImgs('own')" style="width:56px;height:56px;border-radius:12px;border:2px dashed #3A3A40;display:flex;align-items:center;justify-content:center;color:#8A8A94;font-size:22px;cursor:pointer">+</div>`:''}</div>
+  <div class="muted small" style="margin-top:4px">Bis zu 5 Bilder – sie gehören nur zu diesem Produkt.</div>
+  <div class="muted small" style="margin-top:14px;font-weight:700">Skript</div>
+  <div class="tabsel" style="margin-top:8px"><div class="${d.ownMode==='script'?'on':''}" onclick="S.draft.ownMode='script';render()">✍︎ Eigenes Skript</div><div class="${d.ownMode==='free'?'on':''}" onclick="S.draft.ownMode='free';render()">Ohne Skript starten</div></div>
+  ${d.ownMode==='script'?PARTS.map(([k,l,c,one])=>`<div class="small" style="font-weight:700;color:${c};margin-top:12px">${l}</div><textarea class="t" rows="3" placeholder="Ein ${one} pro Zeile, z. B. „Mein neuer Lieblingssnack!“" oninput="ownTxt('${k}',this.value)">${esc(d.ownRaw[k])}</textarea>`).join('')+`<div class="muted small" style="margin-top:6px">Jede Zeile wird ein Clip. Der Teleprompter zeigt sie dir beim Aufnehmen.</div>`
+   :`<div class="muted small" style="margin-top:10px;line-height:1.5">Du sprichst frei. Der Teleprompter zeigt dir nur, welcher Clip gerade dran ist – Text kannst du beim Aufnehmen jederzeit eintippen.</div>`}
+  <button class="btn sm" style="margin-top:14px;width:100%;${own?'':'background:#F4F4F5;color:#0C0C0E'}" onclick="pickOwn()">${own?'✓ Übernommen':'Übernehmen'}</button></div>
+ <button class="btn" style="margin-top:8px" onclick="step1Next()">Weiter</button></div></div>`;};
+function pickProduct(k){S.draft.product=k;S.draft.plan.i=Math.min(5,1+S.draft.imgs.length);render();}
+function ownTxt(k,v){const d=S.draft;d.ownRaw[k]=v;d.ownScript[k]=v.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5);}
+function pickOwn(){const d=S.draft,n=(d.ownName||'').trim();if(!n){toast('Bitte zuerst den Produktnamen eingeben');const el=document.getElementById('ownName');el&&el.focus();return;}
+ d.ownName=n;d.product='own';d.plan.i=d.ownImgs.length;render();toast('„'+n+'“ übernommen ✓');}
+function rmOwnImg(j){const d=S.draft;d.ownImgs.splice(j,1);if(d.product==='own')d.plan.i=d.ownImgs.length;render();}
+function step1Next(){const d=S.draft;if(!d.product){toast('Bitte ein Produkt wählen');return;}if(d.product==='own'&&!(d.ownName||'').trim()){toast('Bitte den Produktnamen eingeben');return;}go('new2');}
 
 // ---------- Schritt 2: wie viele Clips? + Sicherheits-Score
 const maxOf=pl=>pl.h*pl.m*pl.c;
@@ -172,7 +195,7 @@ function tipOf(pl){const sc=score(pl),n=countOf(pl);let best=null;const names={h
 function gauge(pl,big){const {sc,color,label}=scoreInfo(pl);const w=big?220:120,r=w/2-14;
  return `<div style="position:relative;width:${w}px;height:${w/2+8}px;margin:0 auto"><svg width="${w}" height="${w/2+8}" viewBox="0 0 ${w} ${w/2+8}"><path d="M14 ${w/2} A ${r} ${r} 0 0 1 ${w-14} ${w/2}" fill="none" stroke="#2A2A2F" stroke-width="${big?16:10}" stroke-linecap="round"/><path d="M14 ${w/2} A ${r} ${r} 0 0 1 ${w-14} ${w/2}" fill="none" stroke="${color}" stroke-width="${big?16:10}" stroke-linecap="round" style="stroke-dasharray:${(Math.PI*r*sc/100).toFixed(1)} 999;transition:stroke-dasharray .3s"/></svg>
   <div style="position:absolute;left:0;right:0;bottom:0;text-align:center"><div style="font-size:${big?40:22}px;font-weight:700;line-height:1;letter-spacing:-1px">${sc}%</div><div style="font-size:${big?13:11}px;font-weight:700;color:${color};margin-top:2px">${label}</div></div></div>`;}
-R.new2=()=>{const d=S.draft,pl=d.plan,p=PRODUCTS[d.product]||PRODUCTS.getgumz,max=maxOf(pl),n=countOf(pl);
+R.new2=()=>{const d=S.draft,pl=d.plan,p=prod(d),max=maxOf(pl),n=countOf(pl);const IM=p.own?d.ownImgs.map(u=>[u,'#2A2A2F','cover']):[[p.pack,p.bg,'contain'],...d.imgs.map(u=>[u,'#2A2A2F','cover'])];
  const row=(k,lab,c,key)=>`<div style="margin-top:14px"><div class="row" style="gap:8px"><span class="dot" style="background:${c}"></span><b style="flex:1;font-size:15px">${lab}</b><span class="muted small">max. 5</span></div>
   <div class="row" style="margin-top:8px;gap:8px"><div class="bk" style="width:38px;height:38px" onclick="setPlan('${key}',-1)">−</div>
    <div style="flex:1;display:flex;justify-content:space-between">${[1,2,3,4,5].map(x=>`<div onclick="setPlan('${key}',0,${x})" style="width:38px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;${x<=pl[key]?`background:${c};color:#0C0C0E`:'border:2px solid #3A3A40;color:#6E6E78'}">${x}</div>`).join('')}</div>
@@ -183,7 +206,7 @@ R.new2=()=>{const d=S.draft,pl=d.plan,p=PRODUCTS[d.product]||PRODUCTS.getgumz,ma
  <div class="card"><b>Wie viele Clips nimmst du auf?</b><div class="muted small" style="margin-top:4px">Mehr verschiedene Clips = mehr Abwechslung = sicherer.</div>
   ${PARTS.map(([k,l,c])=>row(k,l,c,PK[k])).join('')}
   <div style="margin-top:14px"><div class="row" style="gap:8px"><span class="dot" style="background:#F2F2F2"></span><b style="flex:1;font-size:15px">Produktbilder</b><span class="muted small">${pl.i} von 5</span></div>
-   <div class="row" style="margin-top:8px;gap:8px">${[0,1,2,3,4].map(x=>{const src=x===0?p.pack:(d.imgs[x-1]||'');return x<pl.i?`<div style="width:52px;height:52px;border-radius:12px;background:${x===0?p.bg:'#2A2A2F'} url(${src}) center/${x===0?'contain':'cover'} no-repeat;border:2px solid #F2F2F2"></div>`:`<div onclick="addImgs()" style="width:52px;height:52px;border-radius:12px;border:2px dashed #3A3A40;display:flex;align-items:center;justify-content:center;color:#6E6E78;font-size:22px;cursor:pointer">+</div>`;}).join('')}</div>
+   <div class="row" style="margin-top:8px;gap:8px">${[0,1,2,3,4].map(x=>{const im=IM[x];return im?`<div style="width:52px;height:52px;border-radius:12px;background:${im[1]} url(${im[0]}) center/${im[2]} no-repeat;border:2px solid #F2F2F2"></div>`:`<div onclick="addImgs()" style="width:52px;height:52px;border-radius:12px;border:2px dashed #3A3A40;display:flex;align-items:center;justify-content:center;color:#6E6E78;font-size:22px;cursor:pointer">+</div>`;}).join('')}</div>
    <div class="muted small" style="margin-top:6px">Mehr Bilder = mehr Abwechslung in den Videos.</div></div></div>
  <div class="card"><b>Wie viele Videos?</b><div class="muted small" style="margin-top:4px">${pl.h} × ${pl.m} × ${pl.c} = <b style="color:#F4F4F5">${max}</b> Videos möglich</div>
   <div class="row" style="margin-top:10px"><input type="range" min="1" max="${max}" value="${n}" style="flex:1;accent-color:#22C97A" oninput="S.draft.plan.n=+this.value;liveScore()" onchange="render()"><b id="nv" style="font-size:22px;width:40px;text-align:right">${n}</b></div>
@@ -193,23 +216,27 @@ function setPlan(k,d,v){const pl=S.draft.plan;pl[k]=Math.max(k==='i'?0:1,Math.mi
  ['hooks','mains','ctas'].forEach(x=>{const lim=pl[PK[x]];if(S.draft.clips[x].length>lim)S.draft.clips[x].length=lim;});render();}
 function liveScore(){const pl=S.draft.plan,n=countOf(pl);document.getElementById('nv').textContent=n;document.getElementById('nc').textContent=n+' Credits';
  const card=document.querySelector('.card');card.innerHTML=`<div class="muted small" style="font-weight:700;margin-bottom:8px;text-align:left">Sicherheits-Score</div>${gauge(pl,true)}<div class="small" style="margin-top:10px;color:#D4D4DA">${tipOf(pl)}</div>`;}
-function addImgs(){document.getElementById('fileImg').click();}
-document.getElementById('fileImg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!S.draft)return;fs.forEach(f=>{if(S.draft.imgs.length<4)S.draft.imgs.push(URL.createObjectURL(f));});
- S.draft.plan.i=Math.min(5,Math.max(S.draft.plan.i,1+S.draft.imgs.length));render();toast(fs.length+' Bild(er) hinzugefügt');};
+// pictures go to the product they were added for: own product → ownImgs, recommended product → imgs
+let imgTarget='cur';
+function addImgs(t){imgTarget=t||(S.draft&&S.draft.product==='own'?'own':'cur');document.getElementById('fileImg').click();}
+document.getElementById('fileImg').onchange=e=>{const fs=[...e.target.files];e.target.value='';const d=S.draft;if(!fs.length||!d)return;
+ const own=imgTarget==='own',arr=own?d.ownImgs:d.imgs,cap=own?5:4;let c=0;fs.forEach(f=>{if(arr.length<cap){arr.push(URL.createObjectURL(f));c++;}});
+ if(d.product==='own')d.plan.i=d.ownImgs.length;else if(!own)d.plan.i=Math.min(5,1+d.imgs.length);
+ render();toast(c?c+' Bild(er) hinzugefügt':'Maximal '+cap+' Bilder');};
 
 // ---------- Schritt 3: aufnehmen – alle Hooks, dann alle Hauptteile, dann alle CTAs
 const need=k=>S.draft.plan[PK[k]];
 const doneN=k=>S.draft.clips[k].slice(0,need(k)).filter(Boolean).length;
 const firstEmpty=k=>{for(let i=0;i<need(k);i++)if(!S.draft.clips[k][i])return i;return -1;};
 const allDone=()=>PARTS.every(([k])=>doneN(k)===need(k));
-function circles(k,c,size,cur){return [...Array(need(k))].map((_,i)=>{const ok=!!S.draft.clips[k][i];return `<div onclick="recAt('${k}',${i})" style="width:${size}px;height:${size}px;border-radius:${size/2}px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${size*.38}px;cursor:pointer;flex-shrink:0;${ok?`background:${c};color:#0C0C0E`:`border:2.5px solid ${i===cur?c:'#3A3A40'};color:${i===cur?'#fff':'#8A8A94'}`};${i===cur?`box-shadow:0 0 0 4px ${c}44`:''}">${ok?'✓':i+1}</div>`;}).join('');}
-R.new3=()=>{const d=S.draft,p=PRODUCTS[d.product]||PRODUCTS.getgumz,pl=d.plan;const tot=pl.h+pl.m+pl.c,dn=PARTS.reduce((a,[k])=>a+doneN(k),0);
+function circles(k,c,size,cur){return [...Array(need(k))].map((_,i)=>{const ok=!!S.draft.clips[k][i];return `<div onclick="${ok?`previewTake('${k}',${i})`:`recAt('${k}',${i})`}" style="width:${size}px;height:${size}px;border-radius:${size/2}px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${size*.38}px;cursor:pointer;flex-shrink:0;${ok?`background:${c};color:#0C0C0E`:`border:2.5px solid ${i===cur?c:'#3A3A40'};color:${i===cur?'#fff':'#8A8A94'}`};${i===cur?`box-shadow:0 0 0 4px ${c}44`:''}">${ok?'✓':i+1}</div>`;}).join('');}
+R.new3=()=>{const d=S.draft,p=prod(d),pl=d.plan;const tot=pl.h+pl.m+pl.c,dn=PARTS.reduce((a,[k])=>a+doneN(k),0);
  let nextPart=PARTS.find(([k])=>doneN(k)<need(k));
  return `<div class="scr">${hd('Aufnehmen','Schritt 3 von 4 · '+p.name,'new2')}<div class="body">
- <div class="card" style="background:rgba(34,201,122,.08);border-color:rgba(34,201,122,.3)"><b>So geht's</b><div class="muted small" style="margin-top:6px;line-height:1.5">Erst alle Hooks nacheinander, dann alle Hauptteile, dann alle CTAs. Jeder Kreis ist ein Clip – der Teleprompter zeigt dir den Text. Kreis antippen = diesen Clip (neu) aufnehmen.</div></div>
+ <div class="card" style="background:rgba(34,201,122,.08);border-color:rgba(34,201,122,.3)"><b>So geht's</b><div class="muted small" style="margin-top:6px;line-height:1.5">Erst alle Hooks nacheinander, dann alle Hauptteile, dann alle CTAs. Jeder Kreis ist ein Clip – der Teleprompter zeigt dir den Text. Kreis mit ✓ antippen = ansehen oder neu aufnehmen.</div></div>
  ${PARTS.map(([k,l,c])=>`<div class="part"><div class="top"><div class="dot" style="background:${c}"></div><b style="flex:1">${l}</b><span class="badge" style="${doneN(k)===need(k)?'background:rgba(34,201,122,.15);color:#22C97A':'background:#2A2A2F;color:#A3A3AD'}">${doneN(k)===need(k)?'✓ ':''}${doneN(k)}/${need(k)}</span></div>
   <div style="display:flex;gap:10px;margin-bottom:12px">${circles(k,c,46,-1)}</div>
-  ${doneN(k)<need(k)?`<div class="row"><div class="btn sm" style="flex:1;background:${c};color:#0C0C0E" onclick="recAt('${k}',firstEmpty('${k}'))">● ${doneN(k)?'Weiter':'Alle aufnehmen'}</div><div class="btn sec sm" onclick="upload('${k}')">⇪ Hochladen</div></div>`:`<div class="muted small">Fertig – Kreis antippen, um einen Clip neu aufzunehmen.</div>`}</div>`).join('')}
+  ${doneN(k)<need(k)?`<div class="row"><div class="btn sm" style="flex:1;background:${c};color:#0C0C0E" onclick="recAt('${k}',firstEmpty('${k}'))">● ${doneN(k)?'Weiter':'Alle aufnehmen'}</div><div class="btn sec sm" onclick="upload('${k}')">⇪ Hochladen</div></div>`:`<div class="row"><div class="btn sm sec" style="flex:1" onclick="showTakes('${k}')">▶ Takes ansehen</div><div class="btn sm sec" onclick="upload('${k}')">⇪ Hochladen</div></div>`}</div>`).join('')}
  <div class="card row" style="padding:12px 16px">${gauge(pl,false)}<div style="flex:1"><b>${countOf(pl)} Videos</b><div class="muted small" style="margin-top:2px">${pl.h} Hooks × ${pl.m} Hauptteile × ${pl.c} CTAs</div><div class="small g" style="margin-top:6px;cursor:pointer;font-weight:700" onclick="go('new2')">Ändern</div></div></div>
  <button class="btn" style="${allDone()?'':'opacity:.45'}" onclick="${allDone()?"go('new4')":`toast('Noch ${tot-dn} Clip(s) fehlen')`}">Weiter · ${dn}/${tot} Clips</button>
  <div class="muted small" style="text-align:center;margin-top:10px;cursor:pointer" onclick="demoFill()">Demo: alle Clips als aufgenommen markieren</div></div></div>`;};
@@ -222,50 +249,89 @@ document.getElementById('fileUp').onchange=e=>{const fs=[...e.target.files];e.ta
 
 // recording: one clip after the other, teleprompter shows the current line
 let stream=null,recorder=null,chunks=[],recT=0,recIv=null,line=0;
-function recInner(part){const p=PRODUCTS[S.draft.product]||PRODUCTS.getgumz;const L=p.script[part]||[];const lab=PARTS.find(x=>x[0]===part);const i=S.recIdx||0,N=need(part);
- if(i>=N||allPartDone(part)&&S.recDone){const nx=PARTS.find(([k])=>doneN(k)<need(k));
-  return `<div class="tp" style="text-align:center"><div style="font-size:44px">✓</div><div class="l">Alle ${N} ${lab[1]} fertig!</div>
-   ${nx?`<div class="btn" style="margin-top:16px;background:${nx[2]};color:#0C0C0E" onclick="S.recDone=false;recAt('${nx[0]}',firstEmpty('${nx[0]}'))">Weiter: ${nx[1]} aufnehmen →</div>`:`<div class="btn" style="margin-top:16px" onclick="stopCam();go('new4')">Alle Clips fertig – weiter →</div>`}
-   <div class="btn sec" style="margin-top:10px" onclick="S.recDone=false;stopCam();go('new3')">Zur Übersicht</div></div>`;}
- const t=L[i]||('Eigener '+lab[3]+' – sag es in deinen Worten.'),nxt=L[i+1];
+S.facing='user';S.review=null;
+const DEMO={hooks:'v/rawH.mp4',mains:'v/rawM.mp4',ctas:'v/rawC.mp4'};
+const labOf=part=>PARTS.find(x=>x[0]===part);
+// text for clip i: own edit first, else the chosen script line (switchable), else none (speak freely)
+function lineText(part,i){const d=S.draft;if(d.custom[part][i])return d.custom[part][i];const L=prod(d).script[part]||[];if(!L.length)return null;
+ let ix=d.lines[part][i];if(ix==null){if(i>=L.length)return null;ix=i;}return L[ix%L.length];}
+function recInner(part){const lab=labOf(part),i=S.recIdx||0,N=need(part);
+ if(S.review){const rv=S.review;return `<div class="tp" style="top:100px;text-align:center"><div class="small" style="font-weight:700;letter-spacing:.5px;color:${lab[2]}">${lab[3].toUpperCase()} ${rv.i+1} · DEIN TAKE</div>
+  <video src="${rv.url}" autoplay loop playsinline controls style="display:block;width:100%;max-height:330px;border-radius:14px;margin-top:10px;background:#000"></video>
+  <div class="muted small" style="margin-top:8px">Versprochen oder nicht zufrieden? Einfach nochmal.</div>
+  <div class="row" style="margin-top:12px"><div class="btn sec" style="flex:1" onclick="retake()">↺ Wiederholen</div><div class="btn" style="flex:1" onclick="keepTake()">✓ Behalten</div></div></div>`;}
+ if(i>=N||allPartDone(part)&&S.recDone)return doneScreen(part);
+ const t=lineText(part,i);
  return `<div style="position:absolute;top:104px;left:14px;right:14px;display:flex;gap:8px;justify-content:center">${circles(part,lab[2],34,i)}</div>
-  <div class="tp" style="top:156px"><div class="small" style="font-weight:700;letter-spacing:.5px;color:${lab[2]}">${lab[3].toUpperCase()} ${i+1} VON ${N} · TELEPROMPTER</div>
-   <div class="l" style="margin-top:10px;color:#fff">${t}</div>${nxt&&i+1<N?`<div class="small muted" style="margin-top:10px">Danach: ${nxt}</div>`:''}</div>`;}
+  <div class="tp" style="top:156px"><div class="row" style="gap:8px"><div class="small" style="flex:1;font-weight:700;letter-spacing:.5px;color:${lab[2]}">${lab[3].toUpperCase()} ${i+1} VON ${N}${t?' · TELEPROMPTER':''}</div><span class="small" style="cursor:pointer;font-weight:700;color:#D4D4DA" onclick="editLine('${part}',${i})">✎ Text</span></div>
+   <div class="l" style="margin-top:10px;color:#fff">${t?esc(t):`Sag deinen ${lab[3]} in deinen eigenen Worten.`}</div></div>`;}
+function doneScreen(part){const lab=labOf(part),N=need(part),nx=PARTS.find(([k])=>doneN(k)<need(k));
+ return `<div class="tp" style="top:96px;bottom:24px;overflow:auto"><div style="text-align:center"><div style="font-size:34px">✓</div><div class="l">Alle ${N} ${lab[1]} fertig!</div><div class="muted small" style="margin-top:4px">Schau dir deine Takes an oder nimm einzelne neu auf.</div></div>
+  ${takeRows(part)}
+  ${nx?`<div class="btn" style="margin-top:14px;background:${nx[2]};color:#0C0C0E" onclick="S.recDone=false;recAt('${nx[0]}',firstEmpty('${nx[0]}'))">Weiter: ${nx[1]} aufnehmen →</div>`:`<div class="btn" style="margin-top:14px" onclick="stopCam();go('new4')">Alle Clips fertig – weiter →</div>`}
+  <div class="btn sec" style="margin-top:10px" onclick="S.recDone=false;stopCam();go('new3')">Zur Übersicht</div></div>`;}
+function takeRows(part){const lab=labOf(part);return [...Array(need(part))].map((_,i)=>{const c=S.draft.clips[part][i],t=lineText(part,i);
+ return `<div style="background:#1F1F23;border-radius:14px;padding:10px 12px;margin-top:10px;text-align:left"><div class="row" style="gap:8px"><b style="flex:1;color:${lab[2]}">${lab[3]} ${i+1}</b><span class="muted small">${c?(c.dur||'✓'):'fehlt noch'}</span></div>
+  ${t?`<div class="small" style="margin-top:4px;color:#D4D4DA">„${esc(t)}“</div>`:''}
+  <div class="row" style="margin-top:8px;gap:6px">${c?`<div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="previewTake('${part}',${i})">▶ Ansehen</div>`:''}<div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="closeSheet();redo('${part}',${i})">${c?'↺ Neu':'● Aufnehmen'}</div><div class="btn sm sec" style="flex:1;padding:8px 4px" onclick="editLine('${part}',${i})">✎ Text</div></div></div>`;}).join('');}
+function showTakes(k){sheet(`<b style="font-size:18px">${labOf(k)[1]} – deine Takes</b>${takeRows(k)}`);}
+function previewTake(part,i){const c=S.draft.clips[part][i];if(!c){recAt(part,i);return;}const lab=labOf(part),t=lineText(part,i);closeSheet();
+ sheet(`<div class="row"><b style="flex:1;font-size:18px">${lab[3]} ${i+1}</b><span class="muted small">${c.dur||''}</span></div>${t?`<div class="muted small" style="margin-top:4px">„${esc(t)}“</div>`:''}
+  <video src="${c.url||DEMO[part]}" autoplay controls playsinline style="display:block;width:100%;max-height:50vh;border-radius:14px;margin-top:12px;background:#000"></video>${c.url?'':'<div class="muted small" style="margin-top:6px">Demo-Clip – hier siehst du später deine eigene Aufnahme.</div>'}
+  <div class="row" style="margin-top:12px"><div class="btn sec" style="flex:1" onclick="closeSheet();redo('${part}',${i})">↺ Neu aufnehmen</div><div class="btn sec" style="flex:1" onclick="editLine('${part}',${i})">✎ Text</div></div>
+  <div class="btn" style="margin-top:10px" onclick="closeSheet()">✓ Passt so</div>`);}
+function redo(part,i){S.review=null;recAt(part,i);}
+function editLine(part,i){const lab=labOf(part);closeSheet();
+ sheet(`<b style="font-size:18px">${lab[3]} ${i+1} – Text</b><div class="muted small" style="margin-top:4px">Das zeigt dir der Teleprompter beim Aufnehmen.</div>
+  <textarea id="lineTa" class="t" rows="3" style="margin-top:12px" placeholder="Was möchtest du sagen?">${esc(lineText(part,i)||'')}</textarea>
+  <button class="btn" style="margin-top:12px" onclick="saveLine('${part}',${i})">Speichern</button>`);setTimeout(()=>{const el=document.getElementById('lineTa');if(el)el.focus();},60);}
+function saveLine(part,i){const v=document.getElementById('lineTa').value.trim();S.draft.custom[part][i]=v||null;closeSheet();refreshAny();toast('Text gespeichert ✓');}
+function refreshAny(){if((location.hash||'').startsWith('#record-'))refreshRec();else render();}
+// "Text wechseln": next line from the script; without a script → type your own
+function switchLine(part){const d=S.draft,i=S.recIdx||0,L=prod(d).script[part]||[];if(L.length<2){editLine(part,i);return;}
+ const cur=d.lines[part][i]!=null?d.lines[part][i]:(i<L.length?i:0);d.lines[part][i]=(cur+1)%L.length;d.custom[part][i]=null;refreshRec();toast('Anderer Text ↻');}
 function allPartDone(k){return doneN(k)===need(k);}
-R.record=(part)=>{const lab=PARTS.find(x=>x[0]===part);
- return `<div class="scr rec"><video id="cam" autoplay playsinline muted style="transform:scaleX(-1)"></video><div class="ph" id="camph">Kamera wird gestartet …</div>
+R.record=(part)=>{const lab=labOf(part),L=prod(S.draft).script[part]||[];
+ return `<div class="scr rec"><video id="cam" autoplay playsinline muted style="transform:${S.facing==='user'?'scaleX(-1)':'none'}"></video><div class="ph" id="camph">Kamera wird gestartet …</div>
  <div style="position:absolute;top:50px;left:14px;right:14px;display:flex;align-items:center;gap:10px"><div class="bk" onclick="stopCam();go('new3')">‹</div><span class="chip" style="background:${lab[2]};color:#0C0C0E;border:0">${lab[1]}</span><span style="flex:1"></span><span class="chip" id="rtime" style="background:rgba(0,0,0,.5)">0:00</span></div>
  <div id="recin">${recInner(part)}</div>
- <div id="recbar" style="position:absolute;left:0;right:0;bottom:46px;display:flex;align-items:center;justify-content:space-around">
-  <div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:12px;text-align:center" onclick="skipClip('${part}')">Über-<br>springen</div>
-  <div class="recbtn" id="rb" onclick="toggleRec('${part}')"><i></i></div>
-  <div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:13px" onclick="camPart='${part}';document.getElementById('fileCam').click()">📷 App</div></div></div>`;};
-function refreshRec(){const part=(location.hash||'').slice(1).split('-')[1];const el=document.getElementById('recin');if(el)el.innerHTML=recInner(part);const rb=document.getElementById('recbar');if(rb)rb.style.display=(S.recIdx>=need(part)||S.recDone)?'none':'flex';const t=document.getElementById('rtime');if(t)t.textContent='0:00';}
-function saved(part,clip){const i=S.recIdx||0;S.draft.clips[part][i]=clip;toast(PARTS.find(x=>x[0]===part)[3]+' '+(i+1)+' gespeichert ✓');
+ <div id="recbar" style="position:absolute;left:0;right:0;bottom:40px;display:flex;align-items:flex-start;justify-content:space-around">
+  <div style="text-align:center;width:76px;cursor:pointer" onclick="switchLine('${part}')"><div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:22px;margin:0 auto">${L.length>1?'↻':'✎'}</div><div class="small" style="margin-top:6px;font-weight:700">${L.length>1?'Text wechseln':'Text'}</div></div>
+  <div style="text-align:center;width:90px"><div class="recbtn" id="rb" onclick="toggleRec('${part}')" style="margin:0 auto"><i></i></div><div class="small" id="rblab" style="margin-top:6px;font-weight:700">Aufnehmen</div></div>
+  <div style="text-align:center;width:76px;cursor:pointer" onclick="flipCam()"><div class="bk" style="width:56px;height:56px;border-radius:28px;font-size:22px;margin:0 auto">⟲</div><div class="small" id="camlab" style="margin-top:6px;font-weight:700">${S.facing==='user'?'Selfie':'Rückkamera'}</div></div></div></div>`;};
+function refreshRec(){const part=(location.hash||'').slice(1).split('-')[1];const el=document.getElementById('recin');if(el)el.innerHTML=recInner(part);
+ const rb=document.getElementById('recbar');if(rb)rb.style.display=(S.review||S.recIdx>=need(part)||(S.recDone&&allPartDone(part)))?'none':'flex';const t=document.getElementById('rtime');if(t)t.textContent='0:00';}
+function saved(part,clip){const i=S.recIdx||0;S.draft.clips[part][i]=clip;toast(labOf(part)[3]+' '+(i+1)+' gespeichert ✓');
  const nx=firstEmpty(part);if(nx<0){S.recDone=true;S.recIdx=need(part);}else S.recIdx=nx;refreshRec();}
-function skipClip(part){const N=need(part);let i=(S.recIdx||0)+1;while(i<N&&S.draft.clips[part][i])i++;if(i>=N){const f=firstEmpty(part);if(f<0||f===S.recIdx){toast('Das ist der letzte offene Clip');return;}i=f;}S.recIdx=i;refreshRec();}
-async function startCam(){const ph=document.getElementById('camph');
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});const v=document.getElementById('cam');v.srcObject=stream;ph.style.display='none';}
- catch(e){ph.innerHTML='Live-Kamera ist in dieser Vorschau gesperrt.<br>Tippe auf den roten Knopf – am Handy öffnet sich deine Kamera-App, der Clip landet direkt im Kreis.';stream=null;}}
+function retake(){if(S.review){try{URL.revokeObjectURL(S.review.url);}catch(e){}}S.review=null;refreshRec();toast('Nochmal – du schaffst das!');}
+function keepTake(){const rv=S.review;if(!rv)return;S.review=null;S.recIdx=rv.i;saved(rv.part,{name:'Aufnahme',dur:rv.dur,url:rv.url});}
+async function startCam(){const ph=document.getElementById('camph');const v=document.getElementById('cam');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing},audio:true});v.srcObject=stream;v.style.transform=S.facing==='user'?'scaleX(-1)':'none';ph.style.display='none';}
+ catch(e){ph.innerHTML='Live-Kamera ist hier nicht verfügbar.<br>Tippe auf den roten Knopf – am Handy öffnet sich deine Kamera-App, danach siehst du deinen Take.';ph.style.display='flex';stream=null;}}
 function stopCam(){if(recorder){try{recorder.onstop=null;recorder.stop();}catch(e){}recorder=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}clearInterval(recIv);}
+// switch between selfie camera and back camera
+function flipCam(){if(recorder){toast('Erst die Aufnahme stoppen');return;}S.facing=S.facing==='user'?'environment':'user';
+ document.getElementById('fileCam').setAttribute('capture',S.facing);const l=document.getElementById('camlab');if(l)l.textContent=S.facing==='user'?'Selfie':'Rückkamera';
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}startCam();toast(S.facing==='user'?'Selfie-Kamera':'Rückkamera');}
 let camPart=null;
 function toggleRec(part){
  if(!stream){camPart=part;document.getElementById('fileCam').click();return;}
- const rb=document.getElementById('rb');
- if(!recorder){chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.start();rb.classList.add('on');recT=0;clearInterval(recIv);recIv=setInterval(()=>{recT++;document.getElementById('rtime').textContent='● '+Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0');},1000);}
- else{recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));recorder=null;clearInterval(recIv);rb.classList.remove('on');saved(part,{name:'Aufnahme',dur:Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0'),url});};recorder.stop();}}
-document.getElementById('fileCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!camPart)return;const part=camPart;camPart=null;saved(part,{name:f.name||'Kamera-Aufnahme',dur:'fertig',url:URL.createObjectURL(f)});};
+ const rb=document.getElementById('rb'),lb=document.getElementById('rblab');
+ if(!recorder){chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.start();rb.classList.add('on');if(lb)lb.textContent='Stopp';recT=0;clearInterval(recIv);recIv=setInterval(()=>{recT++;document.getElementById('rtime').textContent='● '+Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0');},1000);}
+ else{recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:recorder&&recorder.mimeType||'video/webm'}));recorder=null;clearInterval(recIv);rb.classList.remove('on');if(lb)lb.textContent='Aufnehmen';
+   S.review={part,i:S.recIdx||0,url,dur:Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0')};refreshRec();};recorder.stop();}}
+document.getElementById('fileCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!camPart)return;const part=camPart;camPart=null;
+ S.review={part,i:S.recIdx||0,url:URL.createObjectURL(f),dur:'✓'};refreshRec();};
 
 // ---------- Schritt 4: Einstellungen
 R.new4=()=>{const pl=S.draft.plan,n=countOf(pl);return `<div class="scr">${hd('Einstellungen','Schritt 4 von 4','new3')}<div class="body">
  <div class="card row">${gauge(pl,false)}<div style="flex:1"><b style="font-size:17px">${n} Videos</b><div class="muted small" style="margin-top:2px">aus ${pl.h} Hooks × ${pl.m} Hauptteilen × ${pl.c} CTAs (${maxOf(pl)} möglich)</div><div class="small g" style="margin-top:6px;cursor:pointer;font-weight:700" onclick="go('new2')">Anzahl ändern</div></div></div>
  <div class="card"><b>Untertitel</b><div class="tabsel" style="margin-top:10px"><div class="on" onclick="sel(this)">Gelb</div><div onclick="sel(this)">Grün</div><div onclick="sel(this)">Klassisch</div><div onclick="sel(this)">Box</div></div></div>
  <div class="card"><b>Look</b><div class="tabsel" style="margin-top:10px"><div class="on" onclick="sel(this)">Original</div><div onclick="sel(this)">Leicht kräftiger</div></div><div class="muted small" style="margin-top:8px">„Original“ lässt deine Farben so, wie du aufgenommen hast.</div></div>
- <div class="card"><div class="row"><b style="flex:1">Hintergrundmusik</b><label style="display:flex;align-items:center;gap:8px" class="muted small"><input type="checkbox" style="accent-color:#22C97A"> an</label></div><div class="muted small" style="margin-top:6px">Standard: aus. Eigene Musik kannst du später im Editor wählen.</div></div>
  <div class="card"><div class="row"><b style="flex:1">Produktbilder einblenden</b><input type="checkbox" checked style="accent-color:#22C97A"></div><div class="muted small" style="margin-top:6px">${pl.i} Bild(er) – werden abwechselnd verteilt.</div></div>
  <button class="btn" onclick="startRender()">${n} Videos erstellen · ${n} Credits</button></div></div>`;};
 function sel(el){[...el.parentElement.children].forEach(x=>x.classList.remove('on'));el.classList.add('on');}
-function startRender(){const p=PRODUCTS[S.draft.product]||PRODUCTS.getgumz;const pl=S.draft.plan,n=countOf(pl);let pr=S.projects.find(x=>x.id===S.draft.id);
+function startRender(){const p=prod(S.draft);const pl=S.draft.plan,n=countOf(pl);let pr=S.projects.find(x=>x.id===S.draft.id);
  if(!pr){pr={id:S.draft.id,name:p.name,brand:p.brand,status:'render',videos:0,img:'',date:'Jetzt'};S.projects.unshift(pr);}pr.status='render';pr.plan={...pl};pr.target=n;S.credits=Math.max(0,S.credits-n);go('processing-'+pr.id);}
 
 R.processing=(id)=>`<div class="scr">${hd('Videos werden erstellt','Du kannst die App schließen – wir melden uns.','projects')}<div class="body">
@@ -334,7 +400,7 @@ R.credits=()=>`<div class="scr">${hd('Credits','1 Credit = 1 fertiges Video','hi
 R.profile=()=>`<div class="scr">${hd('Profil','','',cr())}<div class="body">
  <div class="card row"><div style="width:58px;height:58px;border-radius:29px;background:#22C97A;color:#04140B;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">F</div><div style="flex:1"><b style="font-size:17px">${S.user?S.user.name:'Gast'}</b><div class="muted small">Tarif: ${S.plan} · ⚡ ${S.credits}</div></div></div>
  <div class="card" style="background:#22C97A;color:#04140B;cursor:pointer" onclick="go('invite')"><div style="font-size:30px;font-weight:700">+50 Credits</div><div style="font-weight:500">für dich und deinen Freund – jetzt einladen</div></div>
- ${[['⚡','Credits & Tarif','credits'],['📅','Posting-Planer','planner'],['💬','Untertitel-Standard','','Gelb'],['🎵','Hintergrundmusik','','Aus'],['🔔','Benachrichtigungen','','An'],['🔗','TikTok-Konto','','verbinden'],['❓','Hilfe','']].map(([i,t,r,v])=>`<div class="card row" style="cursor:pointer;padding:14px 16px" onclick="${r?`go('${r}')`:`toast('${t}')`}"><span style="font-size:18px">${i}</span><div style="flex:1">${t}</div><span class="muted small">${v||''}</span><span class="muted">›</span></div>`).join('')}
+ ${[['⚡','Credits & Tarif','credits'],['📅','Posting-Planer','planner'],['💬','Untertitel-Standard','','Gelb'],['🔔','Benachrichtigungen','','An'],['🔗','TikTok-Konto','','verbinden'],['❓','Hilfe','']].map(([i,t,r,v])=>`<div class="card row" style="cursor:pointer;padding:14px 16px" onclick="${r?`go('${r}')`:`toast('${t}')`}"><span style="font-size:18px">${i}</span><div style="flex:1">${t}</div><span class="muted small">${v||''}</span><span class="muted">›</span></div>`).join('')}
  <button class="btn sec" onclick="S.user=null;go('welcome')">Abmelden</button></div>${nav('profile')}</div>`;
 R.invite=()=>`<div class="scr">${hd('Freunde einladen','Ihr bekommt beide Credits','profile')}<div class="body">
  <div class="card" style="background:#22C97A;color:#04140B"><div style="font-size:40px;font-weight:700">+50 Credits</div><div>für dich – und +50 für deinen Freund</div></div>
@@ -348,7 +414,7 @@ function render(){let h=(location.hash||'#welcome').slice(1);if(!S.user&&!['welc
  if(key!=='record')stopCam();
  if((key.startsWith('new')||key==='record')&&!S.draft)S.draft=freshDraft('getgumz');
  app.innerHTML=R[key](...(R[h]?[]:a));
- if(key==='record'){line=0;startCam();const rb=document.getElementById('recbar');if(rb&&(S.recIdx>=need(a[0])||S.recDone))rb.style.display='none';} if(key==='processing')runProcessing(a[0]);}
+ if(key==='record'){line=0;S.review=null;startCam();const rb=document.getElementById('recbar');if(rb&&(S.recIdx>=need(a[0])||S.recDone))rb.style.display='none';} if(key==='processing')runProcessing(a[0]);}
 window.addEventListener('hashchange',render);
 if(location.hash&&location.hash!=='#welcome'&&location.hash!=='#login')S.user={name:'Farok'};
 render();

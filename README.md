@@ -10,7 +10,7 @@ ShopCut is a mobile web app for TikTok Shop creators. You record a few **hooks**
 | Folder | Contents |
 |---|---|
 | `web-app/` | Mobile web app (PWA), the main product: projects, new project, Sicherheits-Score, recording (circles 1–5), results, posting planner, recommended products, credits, invite friends, profile |
-| `web-app/editor/` | Editor with 4 tools: Kürzen (trim), Text, Bilder (images), Musik (music). Reads `edits.json` (EDL format of the Mix Engine) |
+| `web-app/editor/` | Editor with 3 tools: Kürzen (trim), Text, Bilder (images). ShopCut uses no music. Reads `edits.json` (EDL format of the Mix Engine) |
 | `website/` | Public landing page (desktop + mobile) and the brands page with request form |
 | `mix-engine/` | Python engine: transcription, take detection, tight cuts, combinations, rendering at 1080×1920 |
 | `docs/` | Developer briefing (final) and technical handover |
@@ -57,6 +57,6 @@ See [`mix-engine/README.md`](mix-engine/README.md) for details (German).
 
 ## Status
 
-- **Editor:** follows the final briefing (4 tools, no timeline with tracks, music off by default).
+- **Editor:** follows the final briefing (3 tools, no timeline with tracks; no music anywhere in the app).
 - **Web app:** clickable prototype. The flow is being aligned with the briefing (clip review, quick preview, share → TikTok with auto-copied description incl. `#shopycut`, admin area, legal pages via HSTRY).
 - **Not planned for now** (per briefing): additional languages (prepared technically only), AI voiceover, native apps, streaks/levels.

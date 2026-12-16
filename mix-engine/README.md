@@ -37,8 +37,8 @@ Ergebnis in `ausgabe/`:
      die Farben bleiben wie aufgenommen (optional `"grade": true` für einen leichten Look)
    - einer von 3 Looks (Zoom-Wechsel, Farbe der Untertitel)
    - Produktkarten, Überschrift pro Teil, Wort-für-Wort-Untertitel
-   - Ton in eigenem Durchlauf (Lautheit −15 LUFS, Swoosh an den Übergängen). Musik ist aus,
-     eigene Musik über `"music": "datei.mp3"`
+   - Ton in eigenem Durchlauf (Lautheit −15 LUFS, Swoosh an den Übergängen). Keine Musik –
+     ShopCut verwendet grundsätzlich keine Hintergrundmusik
 
 ## Nachbearbeiten (Editor)
 
@@ -64,7 +64,6 @@ python3 -m shopcut.edl video.edit.json --out video.mp4
   "cta_label": "Unten links im Warenkorb",
   "extra_cards": [ { "path": "werbebild.jpg", "crop": [0, 0, 750, 750] } ],
   "headlines": { "hooks": ["…"], "mains": ["…"], "ctas": ["…"] },
-  "music": null,
   "grade": false,
   "picture_check": true,
   "max_videos": 36

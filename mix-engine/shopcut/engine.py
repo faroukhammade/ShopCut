@@ -153,7 +153,7 @@ def run(project, out, max_videos=None, workers=2, log=print):
             lst = heads.get(c) or []
             hd.append(lst[(int(it['id'][1:]) - 1) % len(lst)] if lst else '')
         cap = dict(E.CAPTION_PRESETS[{'A': 'gelb', 'B': 'gruen', 'C': 'gelb'}[look]], on=True, y=1670, words_per_line=3)
-        audio = {'music': p.get('music') or None, 'music_volume': p.get('music_volume', 0.08), 'swoosh': True}
+        audio = {'music': None, 'music_volume': 0, 'swoosh': True}  # ShopCut uses no music at all
         edit = E.build_edit(cmb, proxies, look, card_set(cards, extra, k), hd, cap, audio)
         name = f'{p.get("name", "video")}_{k + 1:03d}_{"-".join(it["id"] for it in cmb)}'
         path = os.path.join(vd, name + '.mp4')

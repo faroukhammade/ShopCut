@@ -36,7 +36,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .prog .kn{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:9px;background:#fff}
 .panel{flex:1;overflow-y:auto;padding:4px 14px 12px;scrollbar-width:none}.panel::-webkit-scrollbar{display:none}
 .hint{font-size:13px;color:#A3A3AD;margin:2px 2px 10px;line-height:1.4}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid #1F1F23;background:#0C0C0E}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid #1F1F23;background:#0C0C0E}
 .tool{height:62px;border-radius:16px;padding:0;background:#17171A;border:1px solid #2A2A2F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700}
 .tool i{font-style:normal;font-size:20px;line-height:1}
 .tool{font-size:13px}
@@ -131,7 +131,6 @@ input[type=range]{width:100%;accent-color:#22C97A;height:30px}
     <button class="tool on" data-t="cut"><i>✂︎</i>Kürzen</button>
     <button class="tool" data-t="text"><i>Aa</i>Text</button>
     <button class="tool" data-t="img"><i>🖼</i>Bilder</button>
-    <button class="tool" data-t="music"><i>♪</i>Musik</button>
   </div>
 </div>
 <script>
@@ -240,7 +239,7 @@ function setTool(t){TOOL=t;sel=null;editing=null;selClip=null;if(t==='stk'){cons
   if(t==='img'){const im=E.overlays.filter(o=>o.type==='image');const v=im.find(o=>T>=o.start&&T<o.end)||im[0];if(v)sel=v.id;}document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on',b.dataset.t===t));drawPanel();}
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
 let cutMode='satz',editing=null;
-function drawPanel(keep){const P=$('panel');const st=P.scrollTop;P.innerHTML=({cut:pCut,text:pText,img:pImg,music:pMusic})[TOOL]();P.scrollTop=keep?st:0;bindPanel();const s=P.querySelector('.sent.sel');if(s)s.scrollIntoView({block:'nearest'});}
+function drawPanel(keep){const P=$('panel');const st=P.scrollTop;P.innerHTML=({cut:pCut,text:pText,img:pImg})[TOOL]();P.scrollTop=keep?st:0;bindPanel();const s=P.querySelector('.sent.sel');if(s)s.scrollIntoView({block:'nearest'});}
 function partsList(fn){return E.clips.map((c,ci)=>`<div class="part"><span class="d" style="background:${PARTN[c.part][1]}"></span>${PARTN[c.part][0].toUpperCase()}</div>`+c.segments.map((sg,si)=>fn(c,ci,sg,si)).join('')).join('');}
 function sentText(c,sg){return wordsOf(c,sg).map(w=>w[0]).join(' ')||'(ohne Worte)';}
 let selClip=null;
@@ -339,7 +338,7 @@ $('reset').onclick=()=>{const sh=document.createElement('div');sh.className='sha
 // ---------- tour (3 hints, only the first time)
 function tour(){let seen=false;try{seen=localStorage.getItem('sc_tour')==='1';}catch(e){}if(seen)return;
   const steps=[[$('stage'),'Dein Video','Hier siehst du dein fertiges Video. Jede Änderung siehst du sofort.','below'],
-               [$('tools'),'Deine Werkzeuge','Kürzen, Text, Bilder und Musik – alles mit Tippen und Ziehen.','above'],
+               [$('tools'),'Deine Werkzeuge','Kürzen, Text und Bilder – alles mit Tippen und Ziehen.','above'],
                [$('undo'),'Keine Angst vor Fehlern','„Rückgängig“ ist immer hier. Und ⟲ setzt alles auf die Automatik zurück. Gespeichert wird automatisch.','below']];
   let i=0;const d=document.createElement('div');d.className='tour';$('wrap').appendChild(d);
   const show=()=>{const [el,t,x,where]=steps[i];const r=el.getBoundingClientRect(),w=$('wrap').getBoundingClientRect();
@@ -350,7 +349,7 @@ function tour(){let seen=false;try{seen=localStorage.getItem('sc_tour')==='1';}c
 // ---------- start
 function load(n){NAME=n;AUTO=sentencesFrom(clone(ALL[n]));AUTO.audio=Object.assign({music:null,music_volume:.08,swoosh:true},AUTO.audio,{music:null});
   let saved=null;try{saved=JSON.parse(localStorage.getItem('sc_edit_'+n)||'null');}catch(e){}
-  E=saved||clone(AUTO);E.overlays=E.overlays.filter(o=>o.type!=='sticker');delete E.post;HIST=[];T=0;buildStage();setTool('cut');if(E.audio.music&&!music){music=new Audio('media/music.mp3');music.loop=true;}}
+  E=saved||clone(AUTO);E.audio=Object.assign({},E.audio,{music:null});E.overlays=E.overlays.filter(o=>o.type!=='sticker');delete E.post;HIST=[];T=0;buildStage();setTool('cut');if(E.audio.music&&!music){music=new Audio('media/music.mp3');music.loop=true;}}
 fetch('edits.json').then(r=>r.json()).then(d=>{ALL=d;const q=new URLSearchParams(location.search).get('v');load(d[q]?q:Object.keys(d)[0]);requestAnimationFrame(loop);setTimeout(tour,400);});
 window.addEventListener('resize',()=>{if(E){buildStage();}});
 // for the render server: the edit in engine format
