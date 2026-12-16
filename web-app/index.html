@@ -319,9 +319,9 @@ function toggleRec(part){
  const rb=document.getElementById('rb'),lb=document.getElementById('rblab');
  if(!recorder){chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.start();rb.classList.add('on');if(lb)lb.textContent='Stopp';recT=0;clearInterval(recIv);recIv=setInterval(()=>{recT++;document.getElementById('rtime').textContent='● '+Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0');},1000);}
  else{recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:recorder&&recorder.mimeType||'video/webm'}));recorder=null;clearInterval(recIv);rb.classList.remove('on');if(lb)lb.textContent='Aufnehmen';
-   S.review={part,i:S.recIdx||0,url,dur:Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0')};refreshRec();};recorder.stop();}}
+   saved(part,{name:'Aufnahme',dur:Math.floor(recT/60)+':'+String(recT%60).padStart(2,'0'),url});};recorder.stop();}}
 document.getElementById('fileCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!camPart)return;const part=camPart;camPart=null;
- S.review={part,i:S.recIdx||0,url:URL.createObjectURL(f),dur:'✓'};refreshRec();};
+ saved(part,{name:f.name||'Kamera-Aufnahme',dur:'✓',url:URL.createObjectURL(f)});};
 
 // ---------- Schritt 4: Einstellungen
 R.new4=()=>{const pl=S.draft.plan,n=countOf(pl);return `<div class="scr">${hd('Einstellungen','Schritt 4 von 4','new3')}<div class="body">
