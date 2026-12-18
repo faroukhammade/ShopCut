@@ -25,6 +25,7 @@ jobs:
           mkdir _site
           cp index.html _site/
           cp -r web-app website brand _site/
+          mkdir -p _site/docs && cp docs/*.html _site/docs/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
